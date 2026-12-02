@@ -974,3 +974,95 @@ html[data-theme="light"] .tiyara-mega {
 }
 
 .tiyara-mega button{justify-content:flex-start}.tiyara-mega{background:#161619}html[data-theme="light"] .tiyara-mega{background:#fff}
+
+/* =====================================
+   MOBILE NAVBAR RESPONSIVE FIX
+===================================== */
+
+@media (max-width: 1050px) {
+
+  .tiyara-header {
+    position: sticky !important;
+    top: 8px !important;
+
+    width: calc(100% - 16px) !important;
+    max-width: 100%;
+
+    margin: 8px auto 12px !important;
+
+    z-index: 9999 !important;
+
+    overflow: visible !important;
+    box-sizing: border-box;
+
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(18px);
+
+    border-radius: 14px;
+    opacity: 1 !important;
+  }
+
+  .tiyara-header button {
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+  /* Mobile menu */
+
+  .tiyara-mobile-menu {
+    position: absolute !important;
+
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+
+    width: 100%;
+    max-height: 75dvh;
+
+    padding: 16px;
+    box-sizing: border-box;
+
+    overflow-y: auto;
+
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 16px;
+
+    box-shadow: 0 15px 40px #00000025;
+
+    z-index: 10000 !important;
+  }
+
+  .tiyara-mobile-menu a {
+    display: flex;
+    align-items: center;
+
+    min-height: 46px;
+    padding: 12px 15px;
+
+    color: #151515;
+    font-size: 15px;
+    font-weight: 600;
+
+    text-decoration: none;
+    border-radius: 8px;
+  }
+
+  .tiyara-mobile-menu a:hover,
+  .tiyara-mobile-menu a[aria-current="page"] {
+    background: #ed233012;
+    color: #ed2330;
+  }
+
+  /* Night mode */
+
+  [data-theme="dark"] .tiyara-header,
+  [data-theme="dark"] .tiyara-mobile-menu {
+    background: #151518;
+    border-color: #ffffff15;
+  }
+
+  [data-theme="dark"] .tiyara-mobile-menu a {
+    color: #ffffff;
+  }
+}
