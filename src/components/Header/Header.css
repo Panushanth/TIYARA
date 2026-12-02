@@ -1,0 +1,976 @@
+
+/* ========================================
+   TIYARA MOTORS - PREMIUM NAVIGATION
+======================================== */
+
+:root {
+  --nav-bg: rgba(9, 9, 11, 0.97);
+  --nav-glass: rgba(9, 9, 11, 0.86);
+  --nav-text: #ffffff;
+  --nav-muted: #b9bbc2;
+  --nav-border: rgba(255, 255, 255, 0.10);
+  --nav-hover: rgba(239, 23, 40, 0.09);
+  --nav-control: #18181c;
+  --nav-red: #ed172b;
+  --nav-red-dark: #a80716;
+}
+
+html[data-theme="light"] {
+  --nav-bg: rgba(255, 255, 255, 0.98);
+  --nav-glass: rgba(255, 255, 255, 0.88);
+  --nav-text: #17171b;
+  --nav-muted: #575760;
+  --nav-border: rgba(0, 0, 0, 0.10);
+  --nav-hover: rgba(239, 23, 40, 0.07);
+  --nav-control: #ededf0;
+}
+
+/* Header Container */
+
+.tiyara-header {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  color: var(--nav-text);
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--nav-border);
+  transition:
+    background 0.35s ease,
+    box-shadow 0.35s ease,
+    color 0.35s ease;
+}
+
+.tiyara-header.is-scrolled {
+  background: var(--nav-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.16);
+}
+
+.tiyara-nav-container {
+  width: min(1540px, 94%);
+  height: 88px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  transition: height 0.3s ease;
+}
+
+.is-scrolled .tiyara-nav-container {
+  height: 76px;
+}
+
+/* Logo */
+
+.tiyara-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex-shrink: 0;
+  text-decoration: none;
+  color: var(--nav-text);
+}
+
+.tiyara-logo-wrap {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.tiyara-logo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid #ed172b;
+  box-shadow: 0 0 18px #ed172b30;
+  transition: box-shadow 0.35s ease;
+}
+
+.tiyara-brand:hover img {
+  box-shadow: 0 0 25px #ed172b80;
+}
+
+.tiyara-brand-text strong {
+  font-size: 21px;
+  font-weight: 850;
+  letter-spacing: -0.6px;
+  white-space: nowrap;
+}
+
+.tiyara-brand-subtitle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 3px;
+}
+
+.tiyara-brand-subtitle small {
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tiyara-brand-subtitle span {
+  width: 25px;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ed172b
+  );
+}
+
+/* Desktop Navigation */
+
+.tiyara-header .tiyara-desktop-nav {
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 34px);
+  background: transparent;
+  padding: 0;
+  flex: 1;
+}
+
+.tiyara-header .tiyara-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 30px 0;
+  border: 0;
+  color: var(--nav-text);
+  font-size: 15px;
+  font-weight: 550;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.tiyara-header .tiyara-nav-link:hover {
+  color: var(--nav-red);
+  filter: none;
+}
+
+.tiyara-nav-link.active {
+  color: var(--nav-red);
+  font-weight: 700;
+}
+
+/* Animated Hover Underline */
+
+.tiyara-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 16px;
+  width: 100%;
+  height: 2px;
+  background: var(--nav-red);
+  border-radius: 10px;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s ease;
+}
+
+.tiyara-nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.tiyara-active-line {
+  position: absolute;
+  bottom: 16px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  border-radius: 10px;
+  background: var(--nav-red);
+  box-shadow: 0 0 12px #ed172b80;
+}
+
+/* Header Actions */
+
+.tiyara-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.tiyara-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  border: 1px solid var(--nav-border);
+  border-radius: 50%;
+  color: var(--nav-text);
+  transition: all 0.3s ease;
+}
+
+.tiyara-icon-button:hover {
+  color: var(--nav-red);
+  border-color: var(--nav-red);
+  background: var(--nav-hover);
+  transform: translateY(-2px);
+}
+
+/* Day / Night Switch */
+
+.tiyara-theme-toggle {
+  width: 62px;
+  height: 34px;
+  position: relative;
+  border-radius: 30px;
+  border: 1px solid var(--nav-border);
+  background: var(--nav-control);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  color: var(--nav-muted);
+  cursor: pointer;
+}
+
+.theme-sun {
+  color: #e8a423;
+}
+
+.theme-moon {
+  color: #8d9ab8;
+}
+
+.tiyara-theme-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  background: #ed172b;
+  color: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 2px 10px #ed172b55;
+}
+
+/* Premium Quote Button */
+
+.tiyara-quote-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 23px;
+  border-radius: 9px;
+  background: linear-gradient(
+    120deg,
+    #f51c30,
+    #b30819
+  );
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 6px 22px #ed172b30;
+  transition: box-shadow 0.3s ease;
+}
+
+.tiyara-quote-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.30) 50%,
+    transparent 80%
+  );
+  transform: translateX(-130%);
+}
+
+.tiyara-quote-button:hover::before {
+  animation: tiyaraButtonShine 0.8s ease;
+}
+
+.tiyara-quote-button:hover {
+  color: white;
+  box-shadow: 0 8px 30px #ed172b60;
+}
+
+.tiyara-quote-button svg {
+  transition: transform 0.25s ease;
+}
+
+.tiyara-quote-button:hover svg {
+  transform: translateX(4px);
+}
+
+@keyframes tiyaraButtonShine {
+  to {
+    transform: translateX(130%);
+  }
+}
+
+/* Animated Red Header Light */
+
+.tiyara-header-light {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.tiyara-header-light::after {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ff2035,
+    transparent
+  );
+  animation: tiyaraHeaderLight 7s linear infinite;
+}
+
+@keyframes tiyaraHeaderLight {
+  from {
+    left: -220px;
+  }
+
+  to {
+    left: 100%;
+  }
+}
+
+/* Mobile Navigation */
+
+.tiyara-menu-toggle {
+  display: none;
+  color: var(--nav-text);
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+}
+
+.tiyara-menu-toggle span {
+  display: flex;
+}
+
+.tiyara-mobile-panel {
+  display: none;
+  overflow: hidden;
+  background: var(--nav-bg);
+  border-top: 1px solid var(--nav-border);
+}
+
+.tiyara-mobile-inner {
+  display: grid;
+  gap: 7px;
+  padding: 20px 5% 25px;
+}
+
+.tiyara-mobile-inner > a:not(.tiyara-quote-button) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px;
+  border-radius: 8px;
+  color: var(--nav-text);
+  border: 1px solid transparent;
+  transition: all 0.25s ease;
+}
+
+.tiyara-mobile-inner > a.active,
+.tiyara-mobile-inner > a:hover:not(.tiyara-quote-button) {
+  color: var(--nav-red);
+  background: var(--nav-hover);
+  border-color: #ed172b30;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 1250px) {
+  .tiyara-nav-container {
+    gap: 15px;
+  }
+
+  .tiyara-brand-text strong {
+    font-size: 17px;
+  }
+
+  .tiyara-logo-wrap {
+    width: 54px;
+    height: 54px;
+  }
+
+  .tiyara-nav-actions {
+    gap: 9px;
+  }
+
+  .tiyara-quote-button {
+    padding: 12px 16px;
+  }
+}
+
+@media (max-width: 1050px) {
+  .tiyara-header .tiyara-desktop-nav {
+    display: none;
+  }
+
+  .tiyara-menu-toggle {
+    display: inline-flex;
+  }
+
+  .tiyara-mobile-panel {
+    display: block;
+  }
+
+  .tiyara-nav-container,
+  .is-scrolled .tiyara-nav-container {
+    height: 76px;
+  }
+}
+
+@media (max-width: 600px) {
+  .tiyara-nav-container {
+    width: 94%;
+    gap: 8px;
+  }
+
+  .tiyara-logo-wrap {
+    width: 43px;
+    height: 43px;
+  }
+
+  .tiyara-brand {
+    gap: 7px;
+  }
+
+  .tiyara-brand-text strong {
+    font-size: 13px;
+  }
+
+  .tiyara-brand-subtitle small {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .tiyara-brand-subtitle span {
+    width: 14px;
+  }
+
+  .tiyara-nav-actions > .tiyara-quote-button,
+  .tiyara-search {
+    display: none;
+  }
+
+  .tiyara-nav-actions {
+    gap: 7px;
+  }
+
+  .tiyara-nav-container,
+  .is-scrolled .tiyara-nav-container {
+    height: 68px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tiyara-header *,
+  .tiyara-header *::before,
+  .tiyara-header *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.tiyara-mega-wrap{position:relative}.tiyara-header .mega-trigger{gap:7px;background:transparent;cursor:pointer}.tiyara-header .mega-trigger[aria-expanded=true]{color:#fff;background:#d80e30;border-radius:28px;padding:12px 15px}.tiyara-mega{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:min(640px,85vw);display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:25px;border:1px solid #aab3c44d;border-radius:24px;background:var(--nav-glass);backdrop-filter:blur(24px);box-shadow:0 20px 55px #0004;z-index:1000;color:var(--nav-text)}.tiyara-mega>div+div{border-left:1px solid #aab3c466;padding-left:20px}.tiyara-mega h4{margin:0 0 15px}.tiyara-mega button{display:flex;align-items:center;gap:12px;width:100%;padding:12px;margin:8px 0;border:1px solid #aab3c433;border-radius:14px;background:#aab3c416;color:inherit;text-align:left;cursor:pointer}.tiyara-mega button:hover{border-color:#ed1535}.tiyara-mega button svg{color:#ed1535}.tiyara-mega button svg:last-child{margin-left:auto}.tiyara-mega img{width:48px;height:30px;object-fit:contain;border-radius:5px}.tiyara-language{max-width:95px;background:transparent;color:var(--nav-text);border:1px solid #aab3c466;border-radius:20px;padding:7px;font-size:12px}.tiyara-language option{color:#111;background:white}@media(max-width:1350px) and (min-width:1051px){.tiyara-header .tiyara-desktop-nav{gap:12px}.tiyara-nav-container{gap:12px}.tiyara-brand-text strong{font-size:16px}.tiyara-nav-actions{gap:7px}}
+
+
+/* ==========================================
+   TIYARA PREMIUM TRANSPARENT GLASS NAVBAR
+========================================== */
+
+:root {
+  --nav-bg: rgba(10, 10, 10, 0.42);
+  --nav-glass: rgba(10, 10, 10, 0.78);
+  --nav-text: #ffffff;
+  --nav-muted: #cccccc;
+  --nav-border: rgba(255, 255, 255, 0.16);
+  --nav-control: rgba(255, 255, 255, 0.09);
+  --nav-hover: rgba(237, 23, 43, 0.12);
+  --nav-red: #ed172b;
+}
+
+/* Day Mode */
+
+html[data-theme="light"] {
+  --nav-bg: rgba(255, 255, 255, 0.48);
+  --nav-glass: rgba(255, 255, 255, 0.88);
+  --nav-text: #111111;
+  --nav-muted: #555555;
+  --nav-border: rgba(0, 0, 0, 0.12);
+  --nav-control: rgba(0, 0, 0, 0.06);
+  --nav-hover: rgba(237, 23, 43, 0.08);
+}
+
+/* Floating Glass Header */
+
+.tiyara-header {
+  position: sticky;
+  top: 12px;
+
+  width: min(96%, 1680px);
+  margin: 12px auto;
+
+  z-index: 1000;
+
+  background: var(--nav-bg);
+  color: var(--nav-text);
+
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+
+  border: 1px solid var(--nav-border);
+  border-radius: 20px;
+
+  box-shadow:
+    0 10px 35px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  overflow: visible;
+
+  transition:
+    background 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+/* Scroll Glass Effect */
+
+.tiyara-header.is-scrolled {
+  background: var(--nav-glass);
+
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+
+  border-color: var(--nav-border);
+
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
+}
+
+/* Navigation Container */
+
+.tiyara-nav-container {
+  width: 100%;
+  height: 82px;
+
+  padding: 0 25px;
+  margin: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 22px;
+
+  box-sizing: border-box;
+}
+
+.tiyara-header.is-scrolled .tiyara-nav-container {
+  height: 72px;
+}
+
+/* Premium Logo */
+
+.tiyara-logo-wrap {
+  width: 56px;
+  height: 56px;
+}
+
+.tiyara-logo-wrap img {
+  border: 2px solid var(--nav-red);
+
+  box-shadow:
+    0 0 12px rgba(237, 23, 43, 0.22),
+    0 0 25px rgba(237, 23, 43, 0.10);
+}
+
+.tiyara-brand-text strong {
+  font-size: 19px;
+  font-weight: 850;
+  color: var(--nav-text);
+}
+
+/* Navigation Links */
+
+.tiyara-header .tiyara-desktop-nav {
+  gap: clamp(12px, 1.6vw, 28px);
+}
+
+.tiyara-header .tiyara-nav-link {
+  padding: 27px 0;
+
+  color: var(--nav-text);
+  font-size: 14px;
+  font-weight: 600;
+
+  background: transparent;
+  text-decoration: none;
+
+  transition: color 0.25s ease;
+}
+
+.tiyara-header .tiyara-nav-link:hover,
+.tiyara-header .tiyara-nav-link.active {
+  color: var(--nav-red);
+}
+
+.tiyara-nav-link::after,
+.tiyara-active-line {
+  bottom: 15px;
+  height: 2px;
+}
+
+/* Glass Icon Buttons */
+
+.tiyara-icon-button {
+  width: 42px;
+  height: 42px;
+
+  background: var(--nav-control);
+  border: 1px solid var(--nav-border);
+  border-radius: 50%;
+
+  backdrop-filter: blur(10px);
+}
+
+.tiyara-icon-button:hover {
+  background: var(--nav-hover);
+  color: var(--nav-red);
+  border-color: var(--nav-red);
+
+  transform: translateY(-2px);
+}
+
+/* Language Selector */
+
+.tiyara-language {
+  max-width: 95px;
+
+  padding: 9px 12px;
+
+  color: var(--nav-text);
+  background: var(--nav-control);
+
+  border: 1px solid var(--nav-border);
+  border-radius: 30px;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+  outline: none;
+}
+
+.tiyara-language:hover {
+  border-color: var(--nav-red);
+}
+
+/* Day / Night Glass Switch */
+
+.tiyara-theme-toggle {
+  background: var(--nav-control);
+  border: 1px solid var(--nav-border);
+  backdrop-filter: blur(12px);
+  flex-shrink: 0;
+}
+
+.theme-sun,
+.theme-moon {
+  color: var(--nav-text);
+}
+
+.tiyara-theme-thumb {
+  background: var(--nav-red);
+  color: #ffffff;
+
+  box-shadow: 0 0 12px rgba(237, 23, 43, 0.45);
+}
+
+/* Premium Rounded Quote Button */
+
+.tiyara-quote-button {
+  padding: 13px 21px;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 40px;
+
+  background: linear-gradient(
+    135deg,
+    #ed172b,
+    #a80716
+  );
+
+  color: #ffffff;
+
+  box-shadow: 0 5px 22px rgba(237, 23, 43, 0.24);
+}
+
+.tiyara-quote-button:hover {
+  box-shadow: 0 8px 30px rgba(237, 23, 43, 0.45);
+}
+
+/* Transparent Vehicle Mega Menu */
+
+.tiyara-mega-wrap {
+  position: relative;
+}
+
+.tiyara-header .mega-trigger {
+  gap: 7px;
+  cursor: pointer;
+}
+
+.tiyara-header .mega-trigger[aria-expanded="true"] {
+  color: var(--nav-red);
+  background: transparent;
+  padding: 27px 0;
+  border-radius: 0;
+}
+
+.tiyara-mega {
+  position: absolute;
+
+  top: 100%;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: min(650px, 90vw);
+
+  padding: 25px;
+
+  background: rgba(10, 10, 10, 0.92);
+
+  backdrop-filter: blur(35px) saturate(150%);
+  -webkit-backdrop-filter: blur(35px) saturate(150%);
+
+  border: 1px solid var(--nav-border);
+  border-radius: 22px;
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+
+  color: var(--nav-text);
+
+  z-index: 1100;
+}
+
+html[data-theme="light"] .tiyara-mega {
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.tiyara-mega > div + div {
+  border-left: 1px solid var(--nav-border);
+}
+
+.tiyara-mega button {
+  background: var(--nav-control);
+  border: 1px solid var(--nav-border);
+
+  border-radius: 12px;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.tiyara-mega button:hover {
+  background: var(--nav-hover);
+  border-color: var(--nav-red);
+
+  transform: translateX(3px);
+}
+
+/* Animated Red Bottom Light */
+
+.tiyara-header-light {
+  left: 18px;
+  right: 18px;
+  bottom: 0;
+
+  height: 2px;
+
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+/* Glass Mobile Menu */
+
+.tiyara-mobile-panel {
+  background: var(--nav-glass);
+
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+
+  border-radius: 0 0 20px 20px;
+  border-top: 1px solid var(--nav-border);
+
+  max-height: calc(100dvh - 100px);
+  overflow-y: auto;
+}
+
+.tiyara-mobile-inner > a:not(.tiyara-quote-button) {
+  background: var(--nav-control);
+  border: 1px solid var(--nav-border);
+}
+
+.tiyara-mobile-inner > a.active {
+  color: var(--nav-red);
+  border-color: var(--nav-red);
+  background: var(--nav-hover);
+}
+
+/* Laptop */
+
+@media (max-width: 1400px) {
+  .tiyara-nav-container {
+    padding: 0 18px;
+    gap: 12px;
+  }
+
+  .tiyara-brand-text strong {
+    font-size: 16px;
+  }
+
+  .tiyara-header .tiyara-desktop-nav {
+    gap: 13px;
+  }
+
+  .tiyara-nav-actions {
+    gap: 8px;
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 1180px) {
+  .tiyara-header .tiyara-desktop-nav {
+    display: none;
+  }
+
+  .tiyara-menu-toggle {
+    display: inline-flex;
+  }
+
+  .tiyara-mobile-panel {
+    display: block;
+  }
+
+  .tiyara-nav-container,
+  .tiyara-header.is-scrolled .tiyara-nav-container {
+    height: 74px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .tiyara-header {
+    width: 96%;
+    top: 7px;
+    margin: 7px auto;
+    border-radius: 15px;
+  }
+
+  .tiyara-nav-container,
+  .tiyara-header.is-scrolled .tiyara-nav-container {
+    height: 65px;
+    padding: 0 10px;
+    gap: 7px;
+  }
+
+  .tiyara-logo-wrap {
+    width: 40px;
+    height: 40px;
+  }
+
+  .tiyara-brand {
+    gap: 6px;
+  }
+
+  .tiyara-brand-text strong {
+    font-size: 12px;
+  }
+
+  .tiyara-brand-subtitle small {
+    font-size: 8px;
+  }
+
+  .tiyara-nav-actions {
+    gap: 6px;
+  }
+
+  .tiyara-language {
+    max-width: 65px;
+    padding: 6px;
+    font-size: 10px;
+  }
+
+  .tiyara-nav-actions > .tiyara-quote-button,
+  .tiyara-search {
+    display: none;
+  }
+
+  .tiyara-mobile-panel {
+    border-radius: 0 0 15px 15px;
+  }
+}
+
+@media (max-width: 360px) {
+  .tiyara-brand-text {
+    display: none;
+  }
+}
+
+/* Keyboard Accessibility */
+
+.tiyara-header a:focus-visible,
+.tiyara-header button:focus-visible,
+.tiyara-header select:focus-visible {
+  outline: 2px solid var(--nav-red);
+  outline-offset: 4px;
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .tiyara-header *,
+  .tiyara-header *::before,
+  .tiyara-header *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.tiyara-mega button{justify-content:flex-start}.tiyara-mega{background:#161619}html[data-theme="light"] .tiyara-mega{background:#fff}

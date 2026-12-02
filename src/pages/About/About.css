@@ -1,0 +1,1088 @@
+/* ==========================================
+   TIYARA MOTORS — PREMIUM ABOUT PAGE
+========================================== */
+.tiyara-about {
+  --ta-bg: #09090b;
+  --ta-surface: #111115;
+  --ta-card: #17171c;
+  --ta-text: #f7f7f8;
+  --ta-muted: #a9aab4;
+  --ta-border: #ffffff12;
+  --ta-red: #ed2330;
+  --ta-shadow: #00000035;
+  background: var(--ta-bg);
+  color: var(--ta-text);
+  overflow: hidden;
+  transition:
+    background 0.35s ease,
+    color 0.35s ease;
+}
+.tiyara-about *,
+.tiyara-about *::before,
+.tiyara-about *::after {
+  box-sizing: border-box;
+}
+.ta-container {
+  width: min(1380px, 90%);
+  margin-inline: auto;
+}
+.ta-section {
+  padding: clamp(60px, 7vw, 110px) 0;
+}
+.tiyara-about h2 {
+  font-size: clamp(32px, 3.8vw, 58px);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  font-weight: 800;
+  margin: 0 0 22px;
+  color: var(--ta-text);
+}
+.tiyara-about h3 {
+  color: var(--ta-text);
+  font-size: 21px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+.tiyara-about p {
+  color: var(--ta-muted);
+  font-size: 15px;
+  line-height: 1.85;
+}
+.tiyara-about em {
+  color: var(--ta-red);
+  font-style: normal;
+}
+.tiyara-about a:hover {
+  filter: none;
+}
+/* ==========================================
+   EYEBROW AND SECTION HEADINGS
+========================================== */
+.ta-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ta-red);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 3px;
+  margin-bottom: 22px;
+}
+.ta-eyebrow i {
+  display: inline-block;
+  width: 30px;
+  height: 2px;
+  background: var(--ta-red);
+  box-shadow: 0 0 10px #ed233050;
+}
+.ta-section-heading {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 50px;
+}
+.ta-section-heading p {
+  max-width: 600px;
+  margin-inline: auto;
+}
+/* ==========================================
+   CINEMATIC HERO
+========================================== */
+.ta-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(490px, 43vw, 690px);
+  display: flex;
+  align-items: center;
+  background: #08090b;
+  overflow: hidden;
+  color: #ffffff;
+}
+.ta-hero-image {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.ta-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(
+      90deg,
+      #050507f5 0%,
+      #050507d9 30%,
+      #05050745 70%,
+      #05050720 100%
+    ),
+    linear-gradient(
+      0deg,
+      #08090bb0,
+      transparent 50%
+    );
+}
+.ta-hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.15;
+  background-image:
+    linear-gradient(
+      #ffffff12 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      #ffffff12 1px,
+      transparent 1px
+    );
+  background-size: 60px 60px;
+  mask-image: linear-gradient(
+    90deg,
+    #000,
+    transparent 70%
+  );
+}
+.ta-hero-content {
+  position: relative;
+  padding-block: 70px;
+}
+.ta-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #c1c1c9;
+  font-size: 13px;
+  margin-bottom: 35px;
+}
+.ta-breadcrumb a:hover {
+  color: #ed2330;
+}
+.ta-breadcrumb span {
+  color: #ffffff;
+}
+.ta-hero h1 {
+  font-size: clamp(40px, 5.2vw, 85px);
+  line-height: 1.07;
+  font-weight: 850;
+  letter-spacing: -0.05em;
+  margin: 0 0 25px;
+  color: #ffffff;
+  animation: none !important;
+  border: none;
+}
+.ta-hero h1::before,
+.ta-hero h1::after {
+  display: none !important;
+  content: none !important;
+}
+.ta-hero h1 em {
+  display: block;
+  color: #ed2330;
+}
+.tiyara-about .ta-hero p {
+  color: #c5c5ce;
+  font-size: clamp(14px, 1.3vw, 18px);
+  max-width: 520px;
+  margin-bottom: 30px;
+}
+.ta-hero-caption {
+  position: absolute;
+  bottom: 25px;
+  right: 5%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffffff;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+.ta-hero-caption svg {
+  color: #ed2330;
+}
+/* ==========================================
+   CONTINUOUS LETTER ANIMATION
+========================================== */
+.ta-letter-line {
+  display: block;
+  white-space: nowrap;
+}
+.ta-letter {
+  display: inline-block;
+  white-space: pre;
+  opacity: 0;
+  animation:
+    ta-letter-reveal
+    6s
+    ease-in-out
+    infinite
+    both;
+  animation-delay:
+    calc(var(--letter-index) * 0.055s);
+}
+@keyframes ta-letter-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(5px);
+  }
+  8% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+  68% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+  74% {
+    opacity: 0;
+    transform: translateY(-8px);
+    filter: blur(3px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(5px);
+  }
+}
+/* ==========================================
+   PREMIUM BUTTONS
+========================================== */
+.ta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px;
+}
+.ta-primary,
+.ta-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+.ta-primary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    #f32b3c,
+    #b4081c
+  );
+  color: #ffffff;
+  box-shadow: 0 8px 30px #ed233030;
+}
+.ta-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    #ffffff40 50%,
+    transparent 80%
+  );
+  transform: translateX(-130%);
+}
+.ta-primary:hover::before {
+  animation: ta-button-shine 0.8s ease;
+}
+@keyframes ta-button-shine {
+  to {
+    transform: translateX(130%);
+  }
+}
+.ta-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px #ed233065;
+}
+.ta-outline {
+  border: 1px solid #ffffff45;
+  background: #ffffff08;
+  color: #ffffff;
+  backdrop-filter: blur(10px);
+}
+.ta-outline:hover {
+  border-color: #ed2330;
+  background: #ed233015;
+  transform: translateY(-3px);
+}
+.ta-primary svg,
+.ta-outline svg {
+  transition: transform 0.3s ease;
+}
+.ta-primary:hover svg,
+.ta-outline:hover svg {
+  transform: translateX(4px);
+}
+/* ==========================================
+   ANIMATED RED LED LINE
+========================================== */
+.ta-led-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  overflow: hidden;
+  background: #65121e;
+}
+.ta-led-line::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 30%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ff2338,
+    #ffffff,
+    #ff2338,
+    transparent
+  );
+  animation: ta-led-sweep 5s linear infinite;
+}
+@keyframes ta-led-sweep {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(440%);
+  }
+}
+/* ==========================================
+   COMPANY INTRODUCTION
+========================================== */
+.ta-company-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(35px, 6vw, 95px);
+}
+.ta-company-visual {
+  position: relative;
+  min-width: 0;
+  padding: 0 18px 20px 0;
+}
+.ta-image-frame {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--ta-border);
+  box-shadow: 0 20px 50px var(--ta-shadow);
+}
+.ta-image-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s ease;
+}
+.ta-company-visual:hover img {
+  transform: scale(1.06);
+}
+.ta-image-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    0deg,
+    #00000060,
+    transparent 50%
+  );
+}
+.ta-image-corner {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 40%;
+  height: 40%;
+  border-right: 3px solid #ed2330;
+  border-bottom: 3px solid #ed2330;
+  border-radius: 0 0 18px 0;
+  pointer-events: none;
+}
+.ta-image-label {
+  position: absolute;
+  bottom: 40px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px 22px;
+  background: #09090bd9;
+  color: #ffffff;
+  border: 1px solid #ffffff20;
+  border-left: 3px solid #ed2330;
+  border-radius: 8px;
+  backdrop-filter: blur(15px);
+}
+.ta-image-label svg {
+  color: #ed2330;
+  flex-shrink: 0;
+}
+.ta-image-label strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+}
+.ta-image-label span {
+  display: block;
+  font-size: 11px;
+  color: #bcbcc5;
+  margin-top: 5px;
+}
+.ta-company-content {
+  min-width: 0;
+}
+.ta-company-content p {
+  margin-bottom: 18px;
+}
+.ta-check-list {
+  display: grid;
+  gap: 14px;
+  margin-block: 25px;
+}
+.ta-check-list > div {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--ta-text);
+  font-size: 14px;
+  font-weight: 550;
+}
+.ta-check-list svg {
+  flex-shrink: 0;
+  color: var(--ta-red);
+}
+.ta-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ta-red);
+  font-size: 15px;
+  font-weight: 750;
+}
+.ta-text-link svg {
+  transition: transform 0.3s ease;
+}
+.ta-text-link:hover svg {
+  transform: translateX(6px);
+}
+/* ==========================================
+   MISSION VISION VALUES
+========================================== */
+.ta-principles {
+  background: var(--ta-surface);
+  border-top: 1px solid var(--ta-border);
+  border-bottom: 1px solid var(--ta-border);
+}
+.ta-principles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.ta-principle-card {
+  position: relative;
+  isolation: isolate;
+  min-height: 300px;
+  padding: 35px 30px;
+  background: var(--ta-card);
+  border: 1px solid var(--ta-border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+.ta-principle-card:hover {
+  border-color: #ed233070;
+  box-shadow: 0 15px 40px #ed233010;
+}
+.ta-principle-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse at top right,
+    #ed233020,
+    transparent 65%
+  );
+  transition: opacity 0.4s ease;
+}
+.ta-principle-card:hover::before {
+  opacity: 1;
+}
+.ta-card-number {
+  position: absolute;
+  top: 12px;
+  right: 20px;
+  font-size: 76px;
+  line-height: 1;
+  font-weight: 850;
+  color: var(--ta-text);
+  opacity: 0.045;
+  pointer-events: none;
+}
+.ta-card-icon {
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: var(--ta-red);
+  background: #ed233012;
+  border: 1px solid #ed233030;
+  margin-bottom: 25px;
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+.ta-principle-card:hover .ta-card-icon {
+  background: #ed2330;
+  color: #ffffff;
+  transform: rotate(-6deg);
+}
+.ta-principle-card h3 {
+  font-size: 25px;
+  margin-bottom: 15px;
+}
+.ta-principle-card p {
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+.ta-card-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: #ed2330;
+  transition: width 0.45s ease;
+}
+.ta-principle-card:hover .ta-card-line {
+  width: 100%;
+}
+/* ==========================================
+   WHY CHOOSE US
+========================================== */
+.ta-difference-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.15fr)
+    minmax(0, 1fr);
+  align-items: center;
+  gap: 35px;
+}
+.ta-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.ta-feature-card {
+  position: relative;
+  padding: 25px;
+  background: var(--ta-card);
+  border: 1px solid var(--ta-border);
+  border-radius: 13px;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.ta-feature-card:hover {
+  border-color: #ed233070;
+  box-shadow: 0 10px 25px var(--ta-shadow);
+}
+.ta-feature-icon {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 10px;
+  background: #ed233012;
+  color: var(--ta-red);
+  margin-bottom: 18px;
+  transition: transform 0.3s ease;
+}
+.ta-feature-card:hover .ta-feature-icon {
+  transform: translateY(-4px);
+}
+.ta-feature-card h3 {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+.ta-feature-card p {
+  font-size: 13px;
+  margin: 0;
+}
+/* ==========================================
+   PREMIUM CAR DISPLAY
+========================================== */
+.ta-car-visual {
+  position: relative;
+  isolation: isolate;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #10090d;
+  border: 1px solid #ed233025;
+}
+.ta-car-visual img {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 94%;
+  max-height: 370px;
+  object-fit: contain;
+  border-radius: 12px;
+  filter: drop-shadow(0 20px 25px #00000070);
+}
+.ta-car-glow {
+  position: absolute;
+  width: 80%;
+  height: 60%;
+  background: #ed2330;
+  opacity: 0.13;
+  filter: blur(80px);
+  pointer-events: none;
+}
+.ta-car-ring {
+  position: absolute;
+  z-index: -1;
+  width: 75%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #ed233020;
+  pointer-events: none;
+}
+.ta-car-ring.ring-one {
+  border-right-color: #ed233080;
+  animation: ta-ring-rotate 18s linear infinite;
+}
+.ta-car-ring.ring-two {
+  width: 88%;
+  border-left-color: #ed233070;
+  animation: ta-ring-rotate 25s linear infinite reverse;
+}
+@keyframes ta-ring-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ta-car-caption {
+  position: absolute;
+  z-index: 3;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #ffffff;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+.ta-car-caption span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ed2330;
+  box-shadow: 0 0 12px #ed2330;
+  animation: ta-dot-pulse 2s ease infinite;
+}
+@keyframes ta-dot-pulse {
+  50% {
+    box-shadow: 0 0 18px 5px #ed233045;
+  }
+}
+/* ==========================================
+   CUSTOMER JOURNEY TIMELINE
+========================================== */
+.ta-journey {
+  background: var(--ta-surface);
+  border-block: 1px solid var(--ta-border);
+}
+.ta-journey-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 25px;
+}
+.ta-journey-grid::before {
+  content: "";
+  position: absolute;
+  top: 43px;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ed2330,
+    #ed2330,
+    transparent
+  );
+}
+.ta-journey-step {
+  position: relative;
+  text-align: center;
+  padding: 0 15px;
+}
+.ta-step-icon {
+  position: relative;
+  width: 86px;
+  height: 86px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 25px;
+  border-radius: 50%;
+  color: var(--ta-red);
+  background: var(--ta-card);
+  border: 1px solid #ed233055;
+  box-shadow: 0 0 25px #ed233010;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+.ta-step-icon > span {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  background: #ed2330;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  border-radius: 50%;
+}
+.ta-journey-step:hover .ta-step-icon {
+  background: #ed2330;
+  color: #ffffff;
+  transform: translateY(-5px);
+}
+.ta-journey-step h3 {
+  margin-bottom: 10px;
+  font-size: 21px;
+}
+.ta-journey-step p {
+  font-size: 14px;
+}
+/* ==========================================
+   FINAL CTA
+========================================== */
+.ta-final-section {
+  padding-block: 65px;
+}
+.ta-final-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #10090d;
+  border: 1px solid #ed233040;
+  min-height: 330px;
+  display: flex;
+  align-items: center;
+  padding: clamp(30px, 5vw, 70px);
+}
+.ta-final-image {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      #09090bf5 10%,
+      #09090bd9 40%,
+      #09090b20 100%
+    ),
+    url('/assets/images/about/cta.webp')
+      right center / cover no-repeat;
+}
+.ta-final-content {
+  position: relative;
+  max-width: 650px;
+  color: #ffffff;
+}
+.tiyara-about .ta-final-content h2 {
+  color: #ffffff;
+}
+.tiyara-about .ta-final-content p {
+  color: #c1c1ca;
+  max-width: 480px;
+  margin-bottom: 25px;
+}
+/* ==========================================
+   DAY / LIGHT MODE
+========================================== */
+html[data-theme="light"] .tiyara-about {
+  --ta-bg: #ffffff;
+  --ta-surface: #f5f6f8;
+  --ta-card: #ffffff;
+  --ta-text: #18181d;
+  --ta-muted: #5d606b;
+  --ta-border: #17171b15;
+  --ta-red: #d7192d;
+  --ta-shadow: #17171b0c;
+  color-scheme: light;
+}
+html[data-theme="light"] .tiyara-about .ta-hero,
+html[data-theme="light"] .tiyara-about .ta-final-cta,
+html[data-theme="light"] .tiyara-about .ta-car-visual {
+  color-scheme: dark;
+  color: #ffffff;
+}
+html[data-theme="light"] .tiyara-about .ta-principle-card,
+html[data-theme="light"] .tiyara-about .ta-feature-card {
+  box-shadow: 0 8px 30px #17171b06;
+}
+html[data-theme="light"] .tiyara-about .ta-hero p,
+html[data-theme="light"] .tiyara-about .ta-final-content p {
+  color: #c5c5ce;
+}
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+@media (max-width: 1100px) {
+  .ta-company-grid {
+    gap: 35px;
+  }
+  .ta-principles-grid {
+    gap: 15px;
+  }
+  .ta-principle-card {
+    padding: 28px 22px;
+  }
+  .ta-difference-grid {
+    grid-template-columns: 1fr;
+  }
+  .ta-car-visual {
+    min-height: 350px;
+  }
+  .ta-car-visual img {
+    max-width: 650px;
+  }
+  .ta-journey-grid {
+    gap: 12px;
+  }
+}
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+@media (max-width: 760px) {
+  .ta-container {
+    width: 90%;
+  }
+  .ta-section {
+    padding-block: 50px;
+  }
+  .ta-hero {
+    min-height: 530px;
+  }
+  .ta-hero-image {
+    background-position: 65% center;
+  }
+  .ta-hero-overlay {
+    background: linear-gradient(
+      90deg,
+      #08090be8,
+      #08090b80
+    );
+  }
+  .ta-hero-content {
+    padding-block: 50px;
+  }
+  .ta-hero h1 {
+    font-size: clamp(30px, 7.6vw, 54px);
+    letter-spacing: -0.04em;
+  }
+  .ta-breadcrumb {
+    margin-bottom: 30px;
+  }
+  .ta-eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+    gap: 8px;
+  }
+  .ta-eyebrow i {
+    width: 22px;
+  }
+  .ta-primary,
+  .ta-outline {
+    font-size: 12px;
+    padding: 13px 16px;
+    gap: 8px;
+  }
+  .ta-actions {
+    gap: 10px;
+  }
+  .ta-company-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+  .ta-image-frame {
+    aspect-ratio: 4 / 3;
+  }
+  .ta-image-label {
+    bottom: 35px;
+    left: 12px;
+    padding: 12px 15px;
+  }
+  .ta-image-label strong {
+    font-size: 12px;
+  }
+  .ta-image-label span {
+    font-size: 10px;
+  }
+  .ta-section-heading {
+    margin-bottom: 30px;
+  }
+  .ta-principles-grid {
+    grid-template-columns: 1fr;
+  }
+  .ta-principle-card {
+    min-height: 0;
+    padding: 28px;
+  }
+  .ta-feature-grid {
+    gap: 12px;
+  }
+  .ta-feature-card {
+    padding: 18px 14px;
+  }
+  .ta-feature-card h3 {
+    font-size: 15px;
+  }
+  .ta-feature-card p {
+    font-size: 12px;
+  }
+  .ta-car-visual {
+    min-height: 290px;
+    padding-bottom: 30px;
+  }
+  .ta-car-visual img {
+    max-height: 250px;
+  }
+  .ta-car-caption {
+    font-size: 8px;
+    letter-spacing: 2px;
+    bottom: 15px;
+  }
+  .ta-journey-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 10px;
+  }
+  .ta-journey-grid::before {
+    display: none;
+  }
+  .ta-journey-step {
+    padding-inline: 5px;
+  }
+  .ta-journey-step p {
+    font-size: 12px;
+  }
+  .ta-step-icon {
+    width: 70px;
+    height: 70px;
+  }
+  .ta-final-cta {
+    min-height: 350px;
+    padding: 30px 22px;
+    border-radius: 14px;
+  }
+  .ta-final-image {
+    background:
+      linear-gradient(
+        90deg,
+        #09090be8,
+        #09090b95
+      ),
+      url('/assets/images/about/cta.webp')
+        center / cover no-repeat;
+  }
+}
+/* Small Mobile */
+@media (max-width: 380px) {
+  .ta-hero h1 {
+    font-size: 28px;
+  }
+  .ta-feature-grid {
+    grid-template-columns: 1fr;
+  }
+  .ta-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ta-hero-caption {
+    font-size: 8px;
+  }
+}
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+.tiyara-about a:focus-visible {
+  outline: 2px solid #ed2330;
+  outline-offset: 5px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tiyara-about *,
+  .tiyara-about *::before,
+  .tiyara-about *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .ta-letter {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+/* Leadership and refreshed imagery */
+.ta-leadership{background:var(--ta-surface);border-block:1px solid var(--ta-border)}
+.ta-owner-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(30px,7vw,100px)}
+.ta-owner-portrait{position:relative;isolation:isolate;min-height:510px;overflow:hidden;border-radius:22px;background:radial-gradient(ellipse at 50% 65%,#48121b,#101014 65%);border:1px solid #ed233040;display:flex;justify-content:center;align-items:flex-end}
+.ta-owner-portrait img{position:relative;z-index:1;width:100%;height:510px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 12px 20px #0008)}
+.ta-owner-halo{position:absolute;top:12%;left:15%;width:70%;aspect-ratio:1;border:1px solid #ed233080;border-radius:50%;box-shadow:0 0 40px #ed233025,inset 0 0 40px #ed233025;animation:ta-halo 4s ease-in-out infinite}
+@keyframes ta-halo{50%{transform:scale(1.08);opacity:.55}}
+.ta-owner-watermark{position:absolute;top:8%;font-size:clamp(45px,8vw,110px);font-weight:900;letter-spacing:.06em;color:#ffffff0c}
+.ta-owner-label{position:absolute;z-index:2;bottom:18px;left:18px;right:18px;padding:18px 22px;background:#09090bd9;border-left:3px solid #ed2330;backdrop-filter:blur(12px);color:white;border-radius:8px}
+.ta-owner-label strong,.ta-owner-label span,.ta-owner-signature strong,.ta-owner-signature span{display:block}.ta-owner-label span{color:#ccc;font-size:13px;margin-top:5px}
+.ta-owner-signature{border-left:3px solid var(--ta-red);padding:8px 18px;margin:25px 0;color:var(--ta-text)}.ta-owner-signature span{color:var(--ta-muted);font-size:13px;margin-top:6px}
+.ta-illustration{position:absolute;top:12px;right:12px;background:#09090bc9;color:white;font-size:11px;padding:6px 10px;border-radius:5px}
+.ta-hero-image{background-position:right center}.ta-car-visual img{width:100%;height:100%;max-height:none;object-fit:cover;align-self:stretch;border-radius:0}.ta-car-caption{background:#09090b99;padding:10px;bottom:0}.ta-letter-line{white-space:normal}.ta-letter{animation-delay:calc(var(--letter-index) * .055s)}
+@media(max-width:760px){.ta-owner-grid{grid-template-columns:1fr}.ta-owner-portrait{min-height:390px}.ta-owner-portrait img{height:390px}.ta-hero-image{background-position:65% center}.ta-car-visual img{max-height:none}.ta-car-visual{padding-bottom:0}}
+@media(prefers-reduced-motion:reduce){.ta-owner-halo{animation:none}}
+
+@media(max-width:760px){.ta-journey-step:last-child{grid-column:1/-1}}
