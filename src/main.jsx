@@ -309,7 +309,7 @@ function App() {
     keyword,
     title,
     subtitle,
-    img = '/assets/images/showroom.webp'
+    img = '/TIYARA/assets/images/showroom.webp'
   ) {
 
     return (

@@ -155,7 +155,7 @@ export default function NewsDetailsPage({ route }) {
             onError={e => {
               e.currentTarget.onerror = null;
               e.currentTarget.src =
-                '/assets/images/showroom.webp';
+                '/TIYARA/assets/images/showroom.webp';
             }}
           />
         </div>

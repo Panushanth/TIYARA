@@ -27,9 +27,9 @@ import {
 import './About.css';
 
 const images = {
-  showroom: '/assets/images/about/showroom.webp',
-  hero: '/assets/images/about/hero.webp',
-  vehicle: '/assets/images/about/vehicle.webp'
+  showroom: '/TIYARA/assets/images/about/showroom.webp',
+  hero: '/TIYARA/assets/images/about/hero.webp',
+  vehicle: '/TIYARA/assets/images/about/vehicle.webp'
 };
 
 // Mission, Vision and Values
@@ -424,7 +424,7 @@ export default function AboutPage() {
           <motion.div className="ta-owner-portrait" variants={reveal} {...animationProps}>
             <div className="ta-owner-halo" aria-hidden="true" />
             <span className="ta-owner-watermark" aria-hidden="true">TIYARA</span>
-            <img src="/assets/images/about/owner.png" alt="Owner of TIYARA Motors" loading="lazy" />
+            <img src="/TIYARA/assets/images/about/owner.png" alt="Owner of TIYARA Motors" loading="lazy" />
             <div className="ta-owner-label"><strong>TIYARA Motors</strong><span>Owner · Leadership</span></div>
           </motion.div>
           <motion.div className="ta-owner-copy" variants={stagger} {...animationProps}>

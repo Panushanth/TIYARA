@@ -828,7 +828,7 @@
       #09090bd9 40%,
       #09090b20 100%
     ),
-    url('/assets/images/about/cta.webp')
+    url('/TIYARA/assets/images/about/cta.webp')
       right center / cover no-repeat;
 }
 .ta-final-content {
@@ -1029,7 +1029,7 @@ html[data-theme="light"] .tiyara-about .ta-final-content p {
         #09090be8,
         #09090b95
       ),
-      url('/assets/images/about/cta.webp')
+      url('/TIYARA/assets/images/about/cta.webp')
         center / cover no-repeat;
   }
 }

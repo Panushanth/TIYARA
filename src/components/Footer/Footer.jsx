@@ -289,7 +289,7 @@ export default function Footer() {
           <a href="#/" className="tf-brand">
 
             <img
-              src="/assets/images/logo.jpg"
+              src="/TIYARA/assets/images/logo.jpg"
               alt="TIYARA Motors Logo"
               loading="lazy"
             />

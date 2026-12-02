@@ -206,7 +206,7 @@ export default function Header({ route = '/', onVehicleFilter }) {
           <div className="tiyara-logo-wrap">
 
             <img
-              src="/assets/images/logo.jpg"
+              src="/TIYARA/assets/images/logo.jpg"
               alt="TIYARA Motors"
             />
 

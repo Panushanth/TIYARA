@@ -4,7 +4,7 @@ export const newsArticles = [
     title: 'Discover Our Latest Vehicle Collection',
     category: 'New Arrivals',
     date: '2026-11-25',
-    image: '/assets/images/news/new-arrivals.webp',
+    image: '/TIYARA/assets/images/news/new-arrivals.webp',
     description:
       'Explore premium vehicles and discover your next perfect car.',
     content: [
@@ -18,7 +18,7 @@ export const newsArticles = [
     title: 'Experience the Power of the Defender',
     category: 'Automotive',
     date: '2026-11-22',
-    image: '/assets/images/news/defender-news.webp',
+    image: '/TIYARA/assets/images/news/defender-news.webp',
     description:
       'Discover bold design, modern technology and off-road capability.',
     content: [
@@ -32,7 +32,7 @@ export const newsArticles = [
     title: 'Your Guide to Buying Your Next Car',
     category: 'Buying Guides',
     date: '2026-11-20',
-    image: '/assets/images/news/buying-guide.webp',
+    image: '/TIYARA/assets/images/news/buying-guide.webp',
     description:
       'Important things to consider before purchasing your next vehicle.',
     content: [
@@ -46,7 +46,7 @@ export const newsArticles = [
     title: 'Explore Vehicle Trade-In Options',
     category: 'Company News',
     date: '2026-11-18',
-    image: '/assets/images/news/trade-in.webp',
+    image: '/TIYARA/assets/images/news/trade-in.webp',
     description:
       'Planning an upgrade? Enquire about trading in your existing vehicle.',
     content: [
@@ -60,7 +60,7 @@ export const newsArticles = [
     title: 'Essential Vehicle Maintenance Tips',
     category: 'Automotive',
     date: '2026-11-15',
-    image: '/assets/images/news/maintenance.webp',
+    image: '/TIYARA/assets/images/news/maintenance.webp',
     description:
       'Keep your vehicle in good condition with regular maintenance.',
     content: [
@@ -74,7 +74,7 @@ export const newsArticles = [
     title: 'Plan Your Next Showroom Visit',
     category: 'Company News',
     date: '2026-11-12',
-    image: '/assets/images/news/showroom-news.webp',
+    image: '/TIYARA/assets/images/news/showroom-news.webp',
     description:
       'Explore vehicle options and discuss your requirements with our team.',
     content: [

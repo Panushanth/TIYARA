@@ -29,7 +29,7 @@ export default function NewsCard({ article, index = 0 }) {
           loading="lazy"
           onError={e => {
             e.currentTarget.onerror = null;
-            e.currentTarget.src = '/assets/images/showroom.webp';
+            e.currentTarget.src = '/TIYARA/assets/images/showroom.webp';
           }}
         />
 
