@@ -975,94 +975,30 @@ html[data-theme="light"] .tiyara-mega {
 
 .tiyara-mega button{justify-content:flex-start}.tiyara-mega{background:#161619}html[data-theme="light"] .tiyara-mega{background:#fff}
 
-/* =====================================
-   MOBILE NAVBAR RESPONSIVE FIX
-===================================== */
 
-@media (max-width: 1050px) {
-
-  .tiyara-header {
-    position: sticky !important;
-    top: 8px !important;
-
-    width: calc(100% - 16px) !important;
-    max-width: 100%;
-
-    margin: 8px auto 12px !important;
-
-    z-index: 9999 !important;
-
-    overflow: visible !important;
-    box-sizing: border-box;
-
-    background: rgba(255, 255, 255, 0.97);
-    backdrop-filter: blur(18px);
-
-    border-radius: 14px;
-    opacity: 1 !important;
+/* Final mobile layout: actual JSX class, no height animation or clipping. */
+.tiyara-header { isolation: isolate; overflow: visible; z-index: 9999; }
+.tiyara-header .tiyara-mobile-panel { display: none; }
+@media (max-width: 1180px) {
+  .tiyara-header { position: sticky !important; top: 8px !important; width: calc(100% - 16px) !important; margin: 8px auto 12px !important; overflow: visible !important; box-sizing: border-box; }
+  .tiyara-header.is-menu-open { background: #151518; }
+  html[data-theme="light"] .tiyara-header.is-menu-open { background: #fff; }
+  .tiyara-header.is-menu-open .tiyara-mobile-panel {
+    display: block !important; position: absolute !important; top: calc(100% + 8px); left: 0; right: 0; width: 100%; height: auto !important; opacity: 1 !important; visibility: visible !important; transform: none !important; pointer-events: auto; z-index: 10001; max-height: calc(100dvh - 100px); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; background: #151518; border: 1px solid var(--nav-border); border-radius: 16px; box-shadow: 0 16px 40px #0005; backdrop-filter: none;
   }
-
-  .tiyara-header button {
-    pointer-events: auto;
-    cursor: pointer;
-  }
-
-  /* Mobile menu */
-
-  .tiyara-mobile-menu {
-    position: absolute !important;
-
-    top: calc(100% + 8px);
-    left: 0;
-    right: 0;
-
-    width: 100%;
-    max-height: 75dvh;
-
-    padding: 16px;
-    box-sizing: border-box;
-
-    overflow-y: auto;
-
-    background: #ffffff;
-    border: 1px solid #e5e5e5;
-    border-radius: 16px;
-
-    box-shadow: 0 15px 40px #00000025;
-
-    z-index: 10000 !important;
-  }
-
-  .tiyara-mobile-menu a {
-    display: flex;
-    align-items: center;
-
-    min-height: 46px;
-    padding: 12px 15px;
-
-    color: #151515;
-    font-size: 15px;
-    font-weight: 600;
-
-    text-decoration: none;
-    border-radius: 8px;
-  }
-
-  .tiyara-mobile-menu a:hover,
-  .tiyara-mobile-menu a[aria-current="page"] {
-    background: #ed233012;
-    color: #ed2330;
-  }
-
-  /* Night mode */
-
-  [data-theme="dark"] .tiyara-header,
-  [data-theme="dark"] .tiyara-mobile-menu {
-    background: #151518;
-    border-color: #ffffff15;
-  }
-
-  [data-theme="dark"] .tiyara-mobile-menu a {
-    color: #ffffff;
-  }
+  html[data-theme="light"] .tiyara-header.is-menu-open .tiyara-mobile-panel { background: #fff; }
+  .tiyara-header .tiyara-mobile-inner { position: static; display: grid !important; padding: 12px; gap: 7px; background: transparent; width: 100%; box-sizing: border-box; }
+  .tiyara-header .tiyara-mobile-inner > a { display: flex; align-items: center; min-height: 44px; opacity: 1; visibility: visible; text-decoration: none; box-sizing: border-box; }
+  .tiyara-header .tiyara-mobile-inner > a:not(.tiyara-quote-button) { color: var(--nav-text); padding: 10px 14px; }
+  .tiyara-header .tiyara-mobile-inner > a.active { color: var(--nav-red); }
+  .tiyara-header .tiyara-mobile-inner > .tiyara-quote-button { display: flex; color: white; }
+  .tiyara-header .tiyara-menu-toggle { display: inline-flex; flex-shrink: 0; cursor: pointer; }
+}
+@media (max-width: 600px) {
+  .tiyara-header .tiyara-nav-container { padding: 0 8px; gap: 5px; }
+  .tiyara-header .tiyara-nav-actions { gap: 4px; }
+  .tiyara-header .tiyara-brand { gap: 5px; }
+  .tiyara-header .tiyara-brand-text strong { font-size: 11px; }
+  .tiyara-header .tiyara-logo-wrap { width: 36px; height: 36px; }
+  .tiyara-header .tiyara-menu-toggle { width: 34px; }
 }

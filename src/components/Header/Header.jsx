@@ -34,8 +34,8 @@ const navigation = [
 export default function Header({ route = '/', onVehicleFilter }) {
 
   const [mega,setMega]=useState(false);
-  const [lang,setLang]=useState(()=>localStorage.getItem('tiyara-language')||'en');
-  useEffect(()=>{document.documentElement.lang=lang;localStorage.setItem('tiyara-language',lang);window.dispatchEvent(new Event('tiyara-language'));},[lang]);
+  const [lang,setLang]=useState(()=>{try{return localStorage.getItem('tiyara-language')==='ta'?'ta':'en'}catch{return 'en'}});
+  useEffect(()=>{document.documentElement.lang=lang;try{localStorage.setItem('tiyara-language',lang)}catch{}window.dispatchEvent(new Event('tiyara-language'));},[lang]);
   const labels={'Home':'முகப்பு','Vehicles':'வாகனங்கள்','Services':'சேவைகள்','About Us':'எங்களைப் பற்றி','News':'செய்திகள்','Contact':'தொடர்பு'};
   const tr=t=>lang==='ta'?(labels[t]||t):t;
   const [menu, setMenu] = useState(false);
@@ -141,6 +141,13 @@ export default function Header({ route = '/', onVehicleFilter }) {
   // ACTIVE NAVIGATION
   // ==========================================
 
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 1180px)');
+    const sync = () => { if (!mq.matches) setMenu(false); else setMega(false); };
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
   const isActive = path => {
 
     // Vehicle listing and details
@@ -172,7 +179,7 @@ export default function Header({ route = '/', onVehicleFilter }) {
 
     <motion.header
       className={`tiyara-header ${
-        scrolled ? 'is-scrolled' : ''
+        `${scrolled ? 'is-scrolled' : ''} ${menu ? 'is-menu-open' : ''}`
       }`}
       initial={
         reduceMotion
@@ -206,7 +213,7 @@ export default function Header({ route = '/', onVehicleFilter }) {
           <div className="tiyara-logo-wrap">
 
             <img
-              src="/TIYARA/assets/images/logo.jpg"
+              src={`${import.meta.env.BASE_URL}assets/images/logo.jpg`}
               alt="TIYARA Motors"
             />
 
@@ -235,7 +242,7 @@ export default function Header({ route = '/', onVehicleFilter }) {
           aria-label="Main navigation"
         >
 
-          {navigation.map((item, index) => item.path==='/vehicles' ? (<div key={item.path} className="tiyara-mega-wrap" onMouseLeave={()=>setMega(false)}><button className={`tiyara-nav-link mega-trigger ${isActive(item.path)?'active':''}`} aria-expanded={mega} onClick={()=>setMega(v=>!v)} onMouseEnter={()=>setMega(true)}>{tr(item.label)}<ChevronDown size={15}/></button>{mega&&<div className="tiyara-mega"><div><h4>{lang==='ta'?'வாகன வகை':'Vehicle Type'}</h4>{[['Cars','Cars',Car,3],['SUVs & Jeeps','SUV',Car,0],['Vans','Van',Truck,null],['Electric Vehicles','Electric',Zap,null],['Bikes','Bike',Car,null]].map(([label,value,Icon,id])=><button key={value} onClick={()=>{onVehicleFilter(value);setMega(false)}}>{label}</button>)}</div><div><h4>{lang==='ta'?'வாகன நிலை':'Vehicle Status'}</h4>{[['All Vehicles','All Vehicles'],['New Vehicles','New'],['Pre-Owned','Pre-Owned']].map(([label,value])=><button key={value} onClick={()=>{onVehicleFilter(value);setMega(false)}}>{label}</button>)}</div></div>}</div>) : (
+          {navigation.map((item, index) => item.path==='/vehicles' ? (<div key={item.path} className="tiyara-mega-wrap" onMouseLeave={()=>setMega(false)}><button className={`tiyara-nav-link mega-trigger ${isActive(item.path)?'active':''}`} aria-expanded={mega} onClick={()=>setMega(v=>!v)} >{tr(item.label)}<ChevronDown size={15}/></button>{mega&&<div className="tiyara-mega"><div><h4>{lang==='ta'?'வாகன வகை':'Vehicle Type'}</h4>{[['Cars','Cars',Car,3],['SUVs & Jeeps','SUV',Car,0],['Vans','Van',Truck,null],['Electric Vehicles','Electric',Zap,null],['Bikes','Bike',Car,null]].map(([label,value,Icon,id])=><button key={value} onClick={()=>{onVehicleFilter ? onVehicleFilter(value) : (window.location.hash = '/vehicles');setMega(false)}}>{label}</button>)}</div><div><h4>{lang==='ta'?'வாகன நிலை':'Vehicle Status'}</h4>{[['All Vehicles','All Vehicles'],['New Vehicles','New'],['Pre-Owned','Pre-Owned']].map(([label,value])=><button key={value} onClick={()=>{onVehicleFilter ? onVehicleFilter(value) : (window.location.hash = '/vehicles');setMega(false)}}>{label}</button>)}</div></div>}</div>) : (
 
             <motion.a
               key={item.path}
@@ -448,29 +455,13 @@ export default function Header({ route = '/', onVehicleFilter }) {
           MOBILE NAVIGATION PANEL
       ====================================== */}
 
-      <AnimatePresence>
+
 
         {menu && (
 
-          <motion.div
+          <div
             id="tiyara-mobile-menu"
             className="tiyara-mobile-panel"
-            initial={
-              reduceMotion
-                ? false
-                : { opacity: 0, height: 0 }
-            }
-            animate={{
-              opacity: 1,
-              height: 'auto'
-            }}
-            exit={{
-              opacity: 0,
-              height: 0
-            }}
-            transition={{
-              duration: reduceMotion ? 0 : 0.3
-            }}
           >
 
             <nav
@@ -480,7 +471,7 @@ export default function Header({ route = '/', onVehicleFilter }) {
 
               {navigation.map((item, index) => (
 
-                <motion.a
+                <a
                   key={item.path}
                   href={`#${item.path}`}
                   onClick={() => setMenu(false)}
@@ -494,26 +485,13 @@ export default function Header({ route = '/', onVehicleFilter }) {
                       ? 'page'
                       : undefined
                   }
-                  initial={
-                    reduceMotion
-                      ? false
-                      : { opacity: 0, x: -15 }
-                  }
-                  animate={{
-                    opacity: 1,
-                    x: 0
-                  }}
-                  transition={{
-                    duration: reduceMotion ? 0 : 0.25,
-                    delay: reduceMotion ? 0 : index * 0.05
-                  }}
-                >
+               >
 
                   {tr(item.label)}
 
                   <ChevronRight size={18} />
 
-                </motion.a>
+                </a>
 
               ))}
 
@@ -531,11 +509,11 @@ export default function Header({ route = '/', onVehicleFilter }) {
 
             </nav>
 
-          </motion.div>
+          </div>
 
         )}
 
-      </AnimatePresence>
+
 
       {/* Animated Header Bottom Light */}
 
