@@ -697,61 +697,7 @@ export default function AboutPage() {
           FINAL CALL TO ACTION
       =================================== */}
 
-      <section className="ta-section ta-final-section">
-
-        <motion.div
-          className="ta-container ta-final-cta"
-          variants={reveal}
-          {...animationProps}
-        >
-
-          <div className="ta-final-image" />
-
-          <div className="ta-final-content">
-
-            <span className="ta-eyebrow">
-              <i />
-              YOUR NEXT CHAPTER
-            </span>
-
-            <h2>
-              Your Next Journey
-              <em> Starts Here.</em>
-            </h2>
-
-            <p>
-              Discover our vehicle collection or
-              speak with our team to find the
-              right automotive solution for you.
-            </p>
-
-            <div className="ta-actions">
-
-              <a
-                className="ta-primary"
-                href="#/vehicles"
-              >
-                Browse Vehicles
-                <ArrowRight size={19} />
-              </a>
-
-              <a
-                className="ta-outline"
-                href="#/quote"
-              >
-                Request a Quote
-                <ArrowUpRight size={19} />
-              </a>
-
-            </div>
-
-          </div>
-
-          <div className="ta-led-line" />
-
-        </motion.div>
-
-      </section>
+      
 
     </main>
 

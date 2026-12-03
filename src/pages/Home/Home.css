@@ -1151,3 +1151,461 @@ body:has(.tiyara-nav-link[aria-current="page"][href="#/"])
 @media(max-width:760px){.home-page .home-journey{padding:50px 5%;}.home-page .home-journey-heading{margin-bottom:30px;}.home-page .home-journey-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 10px;}.home-page .home-journey-grid::before,.home-page .home-journey-grid::after{display:none;}.home-page .home-journey-grid a{padding-inline:5px;}.home-page .home-journey-grid a>div,.home-page .home-journey-grid a:last-child>div{width:70px;height:70px;margin-bottom:18px;}.home-page .home-journey-grid a>div svg{width:27px;height:27px;}.home-page .home-journey-grid p{font-size:12px;}.home-page .home-journey-grid a:last-child{grid-column:1/-1;}}
 @media(max-width:360px){.home-page .home-journey-grid{grid-template-columns:1fr;}}
 @media(prefers-reduced-motion:reduce){.home-page .home-journey-grid::after{animation:none;}.home-page .home-journey-grid a>div{transition:none;}.home-page .home-journey-grid a:hover>div,.home-page .home-journey-grid a:focus-visible>div{transform:none;}}
+
+
+/* FINAL HOME LAYOUT — responsive showroom and editorial cards */
+.home-page .showroom-hero{overflow:visible;color:#fff;padding-bottom:24px}
+.home-page .hero-grid{background-image:linear-gradient(90deg,#08090be0,transparent 35%,transparent 72%,#08090b99),url('/TIYARA/assets/images/hero-showroom.webp')}
+.home-page .home-counts{position:relative;z-index:3;margin:0 auto;width:94%;border-radius:22px;background:#17171de8;color:#fff;border:1px solid #ffffff24;padding:20px 0;box-sizing:border-box}
+.home-page .home-counts>div{min-height:90px;border-color:#ffffff20}.home-page .home-counts small{color:#d4d4da}
+.home-page .home-search-panel{padding:40px 32px 30px;min-height:310px;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box}
+.home-page .home-search-bg{height:100%;inset:0 0 0 30%;background-image:linear-gradient(90deg,#090a0c,transparent 55%),url('/TIYARA/assets/images/vehicle-search.webp')}
+.home-page .home-search-heading h2{font-size:clamp(32px,4vw,54px)}.home-page .home-search-heading p{color:#ddd;font-size:16px}
+.home-page .home-search-form{padding:20px;gap:16px}.home-page .home-search-form select,.home-page .home-search-btn{min-height:56px;font-size:15px}
+.home-page .home-featured .vehicle{min-height:520px}.home-page .home-featured .vehicle .photo{height:clamp(240px,23vw,350px);aspect-ratio:auto;background:#e9eaed}.home-page .home-featured .vehicle .photo img{object-fit:contain;object-position:center}.home-page .home-featured .vehicle-copy{padding:25px;gap:16px}.home-page .home-featured .vehicle-copy .outline{min-height:48px}
+[data-theme="dark"] .home-page .home-featured .vehicle .photo{background:#17191d}
+.home-page .home-news-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.home-editorial-card{display:grid;grid-template-columns:62% 38%;min-height:330px;overflow:hidden;border-radius:16px;background:#e9eaed;color:#17171b;box-shadow:0 8px 25px #00000009}
+.home-editorial-copy{padding:clamp(22px,3vw,44px);display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:0}.home-editorial-copy small{color:#d51129;font-weight:750;text-transform:uppercase;letter-spacing:1px}.home-editorial-copy h3{font-size:clamp(23px,2.4vw,36px);line-height:1.18;margin:0}.home-editorial-copy p{font-size:15px;line-height:1.65;color:#555;margin:0}.home-editorial-copy a{margin-top:auto;display:inline-flex;align-items:center;gap:10px;background:white;color:#17171b;padding:13px 22px;border-radius:6px;text-decoration:none;font-weight:700}.home-editorial-copy a:hover{background:#ed172b;color:white}.home-editorial-photo{display:block;min-width:0;position:relative}.home-editorial-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+[data-theme="dark"] .home-editorial-card{background:#202126;color:#fff}[data-theme="dark"] .home-editorial-copy p{color:#c4c5cc}
+@media(max-width:900px){
+.home-page .hero-grid{background:#101012;gap:16px;padding-bottom:18px}.home-page .hero-copy{width:92%;padding-top:12px!important}.home-page .viewer{position:relative;display:flex;flex-direction:column;aspect-ratio:auto;height:auto;margin:0!important;padding-top:56.31%;background:url('/TIYARA/assets/images/hero-showroom.webp') center top/100% auto no-repeat;box-sizing:border-box}.home-page .stage{inset:0 21.3% auto 24.7%;top:0;height:0;padding:0;top:calc(var(--viewer-width, 100vw)*.1239);height:calc(var(--viewer-width, 100vw)*.3266)}.home-page .platform-led{height:0;height:calc(var(--viewer-width, 100vw)*.5631)}
+.home-page .viewer-tools{position:relative!important;inset:auto!important;transform:none!important;width:94%!important;margin:10px auto 0!important;padding:12px!important;gap:9px!important;background:#17171b;border:1px solid #ffffff25;border-radius:14px;box-sizing:border-box;z-index:12;pointer-events:auto}.home-page .viewer-tools select{width:100%;min-width:0;flex:0 0 100%;font-size:16px;height:44px;color-scheme:dark}.home-page .viewer-tools .swatch{width:30px;height:30px;min-width:30px}.home-page .viewer-tools span:last-child{flex-basis:100%;text-align:center}.home-page .hero aside{margin:0 auto;width:94%}.home-page .home-counts{grid-template-columns:repeat(2,minmax(0,1fr));padding:8px 0}.home-page .home-counts>div{min-height:65px;justify-content:flex-start;gap:9px;padding:12px}.home-page .home-counts>div:nth-child(2n){border-right:0}.home-page .home-counts strong{font-size:20px}.home-page .home-counts small{font-size:11px}.home-page .home-counts svg{width:23px;flex-shrink:0}.home-page .home-search-panel{min-height:0;padding:25px 16px 16px;gap:16px}.home-page .home-search-form{padding:12px;gap:10px}.home-page .home-news-grid{grid-template-columns:1fr}.home-page .home-featured .vehicle{min-height:450px}
+}
+@media(max-width:580px){.home-page .home-search-form{grid-template-columns:1fr}.home-page .home-search-bg{opacity:.45}.home-page .home-featured .vehicle .photo{height:260px}.home-page .home-featured .vehicle-copy{padding:18px}.home-editorial-card{grid-template-columns:1fr;min-height:0}.home-editorial-photo{height:220px;grid-row:1}.home-editorial-copy{padding:24px}.home-page .hero aside div{min-height:72px}.home-page .tiyara-home-social{bottom:100px;right:6px}.home-page .tiyara-home-social a{width:34px;height:34px;flex-basis:34px}}
+/* Model selector uses an in-page disclosure, not an OS popup. */
+.home-page .model-picker{position:relative;pointer-events:auto;min-width:135px;z-index:15}.home-page .model-picker summary{list-style:none;cursor:pointer;padding:10px 12px;border:1px solid #ffffff40;border-radius:9px;background:#202025;color:white;display:flex;justify-content:space-between;gap:12px}.home-page .model-picker summary::-webkit-details-marker{display:none}.home-page .model-picker-menu{position:absolute;top:calc(100% + 5px);left:0;right:0;background:#202025;border:1px solid #ffffff35;border-radius:9px;padding:5px;box-shadow:0 10px 24px #0006}.home-page .model-picker-menu button{display:block;width:100%;text-align:left;padding:10px;border:0;border-radius:5px;background:transparent;color:white;cursor:pointer}.home-page .model-picker-menu button[aria-pressed=true]{background:#b91024}.home-page .model-picker-menu button:hover{background:#a91023}@media(max-width:900px){.home-page .model-picker{flex:0 0 100%;order:5}.home-page .model-picker-menu{position:static;margin-top:5px}.home-page .viewer-tools .swatch{order:6}.home-page .viewer-tools span:last-child{order:7}}
+
+@media(max-width:900px){.home-page .viewer{container-type:inline-size}.home-page .stage{top:12.39cqw;height:32.66cqw}.home-page .platform-led{height:56.31cqw}}
+
+.home-page .model-picker summary span:last-child{flex-basis:auto;order:0}
+/* MOBILE CINEMATIC HERO ONLY */
+
+@media (max-width: 900px) {
+
+  .home-page .showroom-hero {
+    position: relative;
+    overflow: hidden;
+    background: #09090b;
+  }
+
+  .home-page .showroom-hero .hero-grid {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: auto;
+    padding: 0;
+    background: none;
+  }
+
+  /* Showroom background */
+
+  .home-page .showroom-hero .viewer {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    padding-top: 115%;
+    margin: 0;
+    container-type: inline-size;
+
+    background:
+      url('/TIYARA/assets/images/hero-showroom.webp')
+      center top / auto 115cqw no-repeat;
+
+    overflow: hidden;
+  }
+
+  /* Heading inside showroom */
+
+  .home-page .showroom-hero .hero-copy {
+    position: absolute;
+    top: 24px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: none;
+    padding: 16px 20px;
+    z-index: 5;
+    text-align: center;
+    background: transparent;
+  }
+
+  .home-page .hero-copy h1 {
+    font-size: clamp(28px, 8vw, 42px);
+    line-height: 1.1;
+    margin: 12px 0;
+    color: #fff;
+  }
+
+  .home-page .hero-copy p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #eee;
+  }
+
+  /* Dark overlay for readable text */
+
+  .home-page .showroom-hero .viewer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(0,0,0,.85) 0%,
+      rgba(0,0,0,.45) 30%,
+      transparent 60%
+    );
+    pointer-events: none;
+  }
+
+  /* 3D car */
+
+  .home-page .showroom-hero .stage {
+    position: absolute;
+    inset: auto;
+    top: 25.3cqw;
+    left: 0;
+    right: 0;
+    height: 66.7cqw;
+    z-index: 2;
+  }
+
+  /* LED platform */
+
+  .home-page .showroom-hero .platform-led {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 204.22%;
+    height: 115cqw;
+    max-width: none;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  /* Rotation and colour controls */
+
+  .home-page .showroom-hero .viewer-tools {
+    position: relative !important;
+    inset: auto !important;
+    transform: none !important;
+    width: 94% !important;
+    margin: 12px auto !important;
+    padding: 14px;
+    background: #17171b;
+    border-radius: 16px;
+    flex-wrap: wrap;
+    z-index: 6;
+  }
+
+}
+
+/* =========================================
+   TIYARA MOBILE HERO — FINAL ALIGNMENT
+   Desktop remains unchanged
+========================================= */
+
+@media (max-width: 900px) {
+
+  .home-page .showroom-hero {
+    --mobile-showroom-height: 125vw;
+    position: relative;
+    background: #101012;
+    overflow: hidden;
+  }
+
+  .home-page .showroom-hero .hero-grid {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    padding: 0 0 20px;
+    aspect-ratio: auto;
+    background: none;
+  }
+
+  /* Showroom background */
+
+  .home-page .showroom-hero .viewer {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    padding-top: var(--mobile-showroom-height);
+    margin: 0 !important;
+
+    background-image:
+      url('/TIYARA/assets/images/hero-showroom.webp');
+
+    background-position: center top;
+    background-size: auto var(--mobile-showroom-height);
+    background-repeat: no-repeat;
+
+    overflow: visible;
+    box-sizing: border-box;
+  }
+
+  /* Move heading down to previous button position */
+
+  .home-page .showroom-hero .hero-copy {
+    position: absolute !important;
+    top: 28vw !important;
+    left: 0;
+    right: 0;
+
+    width: 100%;
+    max-width: none;
+    padding: 0 16px !important;
+    margin: 0 !important;
+
+    text-align: center;
+    background: transparent;
+    z-index: 8;
+    box-sizing: border-box;
+    pointer-events: none;
+  }
+
+  .home-page .hero-copy h1 {
+    font-size: clamp(30px, 8.5vw, 52px);
+    line-height: 1.08;
+    margin: 8px 0 10px;
+    color: #ffffff;
+    letter-spacing: -1.2px;
+  }
+
+  .home-page .hero-copy h1 em {
+    color: #ed172b;
+  }
+
+  .home-page .hero-copy p {
+    max-width: 340px;
+    margin: 8px auto;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #eeeeee;
+  }
+
+  /* Browse Vehicles + Get in Touch */
+
+  .home-page .hero-copy :is(.actions, .hero-actions, .hero-buttons, .buttons) {
+    position: absolute !important;
+
+    top: calc(
+      var(--mobile-showroom-height) - 28vw + 12px
+    );
+
+    left: 12px;
+    right: 12px;
+
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 10px;
+
+    width: auto;
+    margin: 0 !important;
+    pointer-events: auto;
+    z-index: 10;
+  }
+
+  .home-page .hero-copy :is(.actions, .hero-actions, .hero-buttons, .buttons) > * {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 10px 8px;
+
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 9px;
+    box-sizing: border-box;
+  }
+
+  /* Reserve space for buttons above controls */
+
+  .home-page .showroom-hero .viewer-tools {
+    position: relative !important;
+    inset: auto !important;
+    transform: none !important;
+
+    width: calc(100% - 24px) !important;
+    margin: 76px auto 0 !important;
+    padding: 14px !important;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    background: #17171b;
+    border: 1px solid #ffffff20;
+    border-radius: 15px;
+    box-sizing: border-box;
+    pointer-events: auto;
+  }
+
+  /* Keep car aligned with showroom */
+
+  .home-page .showroom-hero .stage {
+    position: absolute;
+    inset: auto;
+
+    top: calc(var(--mobile-showroom-height) * .22);
+    left: 0;
+    right: 0;
+
+    height: calc(var(--mobile-showroom-height) * .58);
+
+    z-index: 2;
+    overflow: hidden;
+    pointer-events: auto;
+  }
+
+  /* Match LED to background dimensions */
+
+  .home-page .showroom-hero .platform-led {
+    position: absolute;
+    top: 0;
+    left: 50%;
+
+    width: calc(var(--mobile-showroom-height) * 1.775862);
+    height: var(--mobile-showroom-height);
+
+    max-width: none;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  /* Model selection */
+
+  .home-page .viewer-tools select,
+  .home-page .viewer-tools .model-picker {
+    width: 100%;
+    min-width: 0;
+    flex: 0 0 100%;
+    font-size: 16px;
+    color-scheme: dark;
+  }
+
+  .home-page .viewer-tools .swatch {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+  }
+
+  /* Service cards */
+
+  .home-page .hero aside {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: calc(100% - 24px);
+    margin: 0 auto;
+    gap: 10px;
+  }
+
+  .home-page .hero aside div {
+    min-height: 64px;
+    padding: 12px;
+    font-size: 12px;
+    border-radius: 12px;
+  }
+}
+/* Mobile hero button position correction */
+
+@media (max-width: 900px) {
+
+  .home-page .hero-copy :is(
+    .actions,
+    .hero-actions,
+    .hero-buttons,
+    .buttons
+  ) {
+    position: absolute !important;
+
+    top: calc(
+      var(--mobile-showroom-height) - 28vw - 22vw
+    ) !important;
+
+    left: 14px !important;
+    right: 14px !important;
+    bottom: auto !important;
+
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+
+    width: auto !important;
+    margin: 0 !important;
+    transform: none !important;
+
+    z-index: 20;
+    pointer-events: auto;
+  }
+
+  .home-page .hero-copy :is(
+    .actions,
+    .hero-actions,
+    .hero-buttons,
+    .buttons
+  ) > * {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 8px;
+    font-size: 12px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+
+  /* Remove unnecessary space below showroom */
+
+  .home-page .showroom-hero .viewer-tools {
+    margin: 12px auto 0 !important;
+  }
+}/* TESLA-STYLE FEATURED VEHICLE CAROUSEL */
+.home-page .home-featured{width:100%;max-width:none;box-sizing:border-box;padding:65px 3%;overflow:hidden}
+.home-page .home-featured .cars{display:flex;grid-template-columns:none;gap:20px;width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;padding:0 0 12px;box-sizing:border-box}
+.home-page .home-featured .cars::-webkit-scrollbar{display:none}
+.home-page .home-featured .vehicle{position:relative;isolation:isolate;flex:0 0 72%;width:72%;min-width:0;max-width:none;height:auto;min-height:0;aspect-ratio:2/1;display:flex;justify-content:flex-end;scroll-snap-align:start;border:0;border-radius:12px;background:#101012;overflow:hidden;box-shadow:none;box-sizing:border-box}
+.home-page .home-featured .vehicle:hover{transform:none;box-shadow:none}
+.home-page .home-featured .vehicle .photo{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;background:#101012;z-index:0}
+.home-page .home-featured .vehicle .photo img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;transform:none}
+.home-page .home-featured .vehicle:hover .photo img{transform:none}
+.home-page .home-featured .vehicle .photo::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#000e 0%,#0009 28%,transparent 65%);pointer-events:none}
+.home-page .home-featured .vehicle-copy{position:relative;z-index:1;flex:0 0 auto;width:100%;box-sizing:border-box;padding:clamp(20px,3vw,45px);gap:10px;background:transparent;color:white;pointer-events:none}
+.home-page .home-featured .vehicle-copy :is(a,button,input,label){pointer-events:auto}
+.home-page .home-featured .vehicle-copy h3{color:white;font-size:clamp(26px,3.2vw,52px);line-height:1.12;margin:0;text-shadow:0 2px 12px #0008}
+.home-page .home-featured .vehicle-copy p{color:#fff;border:0;padding:0;background:none;font-size:clamp(13px,1.2vw,18px)}
+.home-page .home-featured .vehicle-copy .between{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:16px;border:0;padding:8px 0 0;margin:0}
+.home-page .home-featured .vehicle-copy strong{color:#fff;font-size:clamp(18px,1.8vw,28px)}
+.home-page .home-featured .vehicle-copy .outline{width:auto;min-height:46px;padding:12px 24px;background:#ed172b;color:#fff;border:0;border-radius:6px}
+.home-page .home-featured .compare-check{color:#fff}
+.home-page .home-featured .vehicle .tag,.home-page .home-featured .vehicle .heart{z-index:4}
+/* Keep the model dropdown above the stats panel */
+.home-page .hero-grid{z-index:5}
+.home-page .viewer-tools{z-index:20}
+.home-page .model-picker-menu{z-index:30;background:#202025;opacity:1}
+@media(max-width:1100px){.home-page .home-featured .vehicle{flex-basis:82%;width:82%;aspect-ratio:16/10}}
+@media(max-width:760px){
+.home-page .home-featured{padding:40px 4%}
+.home-page .home-featured .cars{gap:12px}
+.home-page .home-featured .vehicle{flex-basis:94%;width:94%;aspect-ratio:auto;min-height:0;display:flex;justify-content:flex-start;background:#101012}
+.home-page .home-featured .vehicle .photo{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:auto;overflow:hidden}
+.home-page .home-featured .vehicle .photo img{width:100%;height:auto;object-fit:contain}
+.home-page .home-featured .vehicle .photo::after{display:none}
+.home-page .home-featured .vehicle-copy{flex:1;padding:18px;gap:10px;background:#101012}
+.home-page .home-featured .vehicle-copy h3{font-size:25px}
+.home-page .home-featured .vehicle-copy .between{flex-direction:column;align-items:stretch;gap:10px}
+.home-page .home-featured .vehicle-copy .outline{width:100%;box-sizing:border-box}
+}
+@media(prefers-reduced-motion:reduce){.home-page .home-featured .cars{scroll-behavior:auto}}

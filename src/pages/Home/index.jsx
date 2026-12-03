@@ -3,8 +3,9 @@ import { Car, ArrowRight, Search, ShieldCheck, Phone, KeyRound, Wallet, Wrench, 
 import { motion, useReducedMotion } from 'framer-motion';
 import Car3D from '../../Car3D';
 import './Home.css';
-import NewsCard from '../../components/NewsCard/NewsCard';
+
 import { latestNews } from '../../data/news';
+const asset = path => !path || /^(https?:|data:|blob:)/i.test(path) ? path : import.meta.env.BASE_URL + path.replace(/^\/?(?:TIYARA\/)?/, '');
 function Count({value}){const [n,setN]=useState(0);const ref=useRef(null);useEffect(()=>{let frame;const observer=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;observer.disconnect();let start;const tick=t=>{start??=t;const f=Math.min(1,(t-start)/850);setN(Math.round(value*f));if(f<1)frame=requestAnimationFrame(tick)};frame=requestAnimationFrame(tick)});observer.observe(ref.current);return()=>{observer.disconnect();cancelAnimationFrame(frame)}},[value]);return <strong ref={ref}>{n}</strong>}
 function Journey(){return <section className="home-journey wrap"><span className="eyebrow">YOUR AUTOMOTIVE JOURNEY</span><h2>From Discovery <em>to the Drive.</em></h2><p>Five straightforward steps towards finding your next vehicle.</p><div className="home-journey-grid">{[[Search,'Discover','Explore our vehicle collection.','/vehicles'],[MessageCircle,'Connect','Discuss your requirements.','/contact'],[Handshake,'Choose','Review your vehicle options.','/vehicles'],[CheckCircle2,'Confirm','Confirm your vehicle selection.','/contact'],[KeyRound,'Drive','Take the next step.','/quote']].map(([Icon,title,desc,path],i)=><a href={'#'+path} key={title}><div><Icon size={30}/><b>0{i+1}</b></div><h3>{title}</h3><p>{desc}</p></a>)}</div></section>}
 // Home page social links: configure the official URLs in your Vite .env file.
@@ -70,7 +71,7 @@ function VehicleFinder({ type, setType, query, setQuery, fuel, setFuel, max, set
   const selectBrand = name => { setQuery(name); setType('All Vehicles'); setFuel('Any'); setMax(Number.MAX_SAFE_INTEGER); setSavedOnly?.(false); go('/vehicles'); };
   const fuels = ['Any', ...new Set(cars.map(c => c.fuel).filter(f => f && f !== 'Any'))];
   return <section className="home-finder">
-    <div className="home-brand-panel"><button type="button" className="home-brand-arrow" aria-label="Previous brands" onClick={() => move(-1)}><ChevronLeft /></button><div className="home-brand-title">Explore<strong>Popular Brands</strong></div><div className="home-brand-window" ref={slider}><div className="home-brand-track" ref={track}>{Array.from({ length: copies }, (_, copy) => <div className="home-brand-group" key={copy}>{brands.map(([name, img]) => <button type="button" className="home-brand-item" key={name} tabIndex={copy === 0 ? 0 : -1} aria-hidden={copy !== 0 ? true : undefined} aria-label={`Explore ${name}`} onClick={() => selectBrand(name)}><img src={`/TIYARA/assets/images/brands/${img}.png`} alt={name} /></button>)}</div>)}</div></div><button type="button" className="home-brand-arrow" aria-label="Next brands" onClick={() => move(1)}><ChevronRight /></button></div>
+    <div className="home-brand-panel"><button type="button" className="home-brand-arrow" aria-label="Previous brands" onClick={() => move(-1)}><ChevronLeft /></button><div className="home-brand-title">Explore<strong>Popular Brands</strong></div><div className="home-brand-window" ref={slider}><div className="home-brand-track" ref={track}>{Array.from({ length: copies }, (_, copy) => <div className="home-brand-group" key={copy}>{brands.map(([name, img]) => <button type="button" className="home-brand-item" key={name} tabIndex={copy === 0 ? 0 : -1} aria-hidden={copy !== 0 ? true : undefined} aria-label={`Explore ${name}`} onClick={() => selectBrand(name)}><img src={asset(`assets/images/brands/${img}.png`)} alt={name} /></button>)}</div>)}</div></div><button type="button" className="home-brand-arrow" aria-label="Next brands" onClick={() => move(1)}><ChevronRight /></button></div>
     <div className="home-search-panel"><div className="home-search-bg" /><div className="home-search-heading"><h2>Find Your <em>Vehicle</em></h2><p>Search from our latest collection of imported vehicles.</p></div><form className="home-search-form" onSubmit={e => { e.preventDefault(); setSavedOnly?.(false); go('/vehicles') }}>
       <label><span>Select Brand</span><select value={query} onChange={e => setQuery(e.target.value)}><option value="">All Brands</option>{query && !brands.some(b => b[0] === query) && <option>{query}</option>}{brands.map(([name]) => <option key={name}>{name}</option>)}</select></label>
       <label><span>Vehicle Type</span><select value={type} onChange={e => setType(e.target.value)}>{types.map(t => <option key={t} value={t}>{t === 'All Vehicles' ? 'All Types' : t}</option>)}</select></label>
@@ -82,9 +83,9 @@ export default function HomePage({ type, setType, query, setQuery, fuel, setFuel
   const reduce = useReducedMotion();
   const reveal = (delay = 0) => ({ initial: reduce ? false : { opacity: 0, y: 22 }, animate: { opacity: 1, y: 0 }, transition: { duration: .65, delay: reduce ? 0 : delay } });
   return <main className="home-page"><section className="hero showroom-hero"><div className="wrap hero-grid">
-    <motion.div className="hero-copy" {...reveal()}><span className="eyebrow">Premium automotive experience</span><h1 className="animated-hero-title" aria-label="Find Your Perfect Car"><AnimatedLetters text="Find Your" delay={.1} reduce={reduce} /><em><AnimatedLetters text="Perfect Car" delay={.65} reduce={reduce} /></em></h1><p>Quality vehicles, trusted service and a better way to find your next car.</p><div className="actions"><a className="primary" href="#/vehicles"><Car size={18} /> Browse Vehicles <ArrowRight size={16} /></a><a className="outline" href="#/contact"><Phone size={16} /> Get in Touch</a></div></motion.div>
-    <Car3D /><aside aria-label="Showroom services">{[[ShieldCheck, 'Vehicle enquiries'], [Wallet, 'Finance options'], [KeyRound, 'Trade-in support'], [Wrench, 'After-sales enquiries']].map(([Icon, label], i) => <motion.div key={label} {...reveal(.15 + i * .08)}><Icon />{label}</motion.div>)}</aside></div></section>
-    <section className="home-counts" aria-label="Showroom overview">{[[Car,cars.length,'Vehicles in demo catalog'],[ShieldCheck,null,'Trusted deals'],[Headphones,null,'Customer enquiries'],[MapPin,2,'Showroom locations']].map(([Icon,n,label])=><div key={label}><Icon/><div>{n===null?<strong>{label==='Trusted deals'?'Quality':'Support'}</strong>:<Count value={n}/>}<small>{label}</small></div></div>)}</section>
+    <motion.div className="hero-copy" {...reveal()}><span className="eyebrow">Premium automotive experience</span><h1 className="animated-hero-title" aria-label="Find Your Perfect Car"><AnimatedLetters text="Find Your" delay={.1} reduce={reduce} /><em><AnimatedLetters text="Perfect Car" delay={.65} reduce={reduce} /></em></h1><div className="actions"><a className="primary" href="#/vehicles"><Car size={18} /> Browse Vehicles <ArrowRight size={16} /></a><a className="outline" href="#/contact"><Phone size={16} /> Get in Touch</a></div></motion.div>
+    <Car3D /><aside aria-label="Showroom services">{[[ShieldCheck, 'Vehicle enquiries'], [Wallet, 'Finance options'], [KeyRound, 'Trade-in support'], [Wrench, 'After-sales enquiries']].map(([Icon, label], i) => <motion.div key={label} {...reveal(.15 + i * .08)}><Icon />{label}</motion.div>)}</aside></div>
+    <section className="home-counts" aria-label="Showroom overview">{[[Car,cars.length,'Vehicles in demo catalog'],[ShieldCheck,null,'Trusted deals'],[Headphones,null,'Customer enquiries'],[MapPin,2,'Showroom locations']].map(([Icon,n,label])=><div key={label}><Icon/><div>{n===null?<strong>{label==='Trusted deals'?'Quality':'Support'}</strong>:<Count value={n}/>}<small>{label}</small></div></div>)}</section></section>
     <VehicleFinder {...{ type, setType, query, setQuery, fuel, setFuel, max, setMax, setSavedOnly, types, cars, go }} />
     <section className="home-benefits"><div className="wrap">{[[ShieldCheck, 'Quality focused'], [KeyRound, 'Trade-in enquiries'], [Wallet, 'Finance guidance'], [MapPin, 'Sri Lanka']].map(([Icon, label]) => <div key={label}><Icon /><b>{label}</b></div>)}</div></section>
 
@@ -128,7 +129,7 @@ export default function HomePage({ type, setType, query, setQuery, fuel, setFuel
       </div>
 
     </motion.section>
-    <section className="wrap section split"><img className="rounded" src="/TIYARA/assets/images/showroom.webp" alt="Illustrative showroom" /><div><span className="eyebrow">The Tiyara experience</span><h2>Your next journey <em>starts here.</em></h2><p>Explore vehicle options, trade-in enquiries and ownership support in one place.</p>
+    <section className="wrap section split"><img className="rounded" src={asset("assets/images/showroom.webp")} alt="Illustrative showroom" /><div><span className="eyebrow">The Tiyara experience</span><h2>Your next journey <em>starts here.</em></h2><p>Explore vehicle options, trade-in enquiries and ownership support in one place.</p>
 
       <a className="primary" href="#/about">About our company</a></div></section>
     <Journey/>
@@ -161,12 +162,11 @@ export default function HomePage({ type, setType, query, setQuery, fuel, setFuel
         </motion.div>
 
         <div className="home-news-grid">
-          {latestNews.slice(0, 3).map((article, index) => (
-            <NewsCard
-              key={article.id}
-              article={article}
-              index={index}
-            />
+          {latestNews.slice(0, 2).map(article => (
+            <article className="home-editorial-card" key={article.id}>
+              <div className="home-editorial-copy"><small>{article.category}</small><h3>{article.title}</h3><p>{article.description}</p><a href={`#/news/${article.id}`}>Learn More <ArrowRight size={17}/></a></div>
+              <a className="home-editorial-photo" href={`#/news/${article.id}`} aria-label={article.title}><img src={asset(article.image)} alt={article.title} loading="lazy" /></a>
+            </article>
           ))}
         </div>
 

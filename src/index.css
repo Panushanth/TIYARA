@@ -134,3 +134,24 @@ html[data-theme="light"] .vehicle .tag {
   width: 0;
   height: 0;
 }
+@media (max-width: 900px) {
+  .back-to-top {
+    position: fixed !important;
+    right: 10px !important;
+    bottom: calc(20px + env(safe-area-inset-bottom)) !important;
+
+    width: 44px;
+    height: 44px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+    background: #ed172b;
+    color: #ffffff;
+    border: 1px solid #ffffff30;
+    box-shadow: 0 5px 20px #0005;
+
+    z-index: 90;
+  }
+}

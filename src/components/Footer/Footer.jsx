@@ -236,41 +236,7 @@ export default function Footer() {
 
 </section>
 
-      {/* ===============================
-          TRUST STRIP
-      =============================== */}
-
-      <div className="tf-trust-strip">
-
-        <div className="tf-container tf-trust-grid">
-
-          <div className="tf-trust-item">
-            <CarFront size={27} />
-            <div>
-              <strong>Quality Vehicles</strong>
-              <span>Explore our collection</span>
-            </div>
-          </div>
-
-          <div className="tf-trust-item">
-            <ShieldCheck size={27} />
-            <div>
-              <strong>Customer Confidence</strong>
-              <span>Driven by trust</span>
-            </div>
-          </div>
-
-          <div className="tf-trust-item">
-            <Headphones size={27} />
-            <div>
-              <strong>Dedicated Support</strong>
-              <span>Here to assist you</span>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
+     
 
       {/* ===============================
           MAIN FOOTER CONTENT
