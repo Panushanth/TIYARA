@@ -980,3 +980,47 @@ html[data-theme="light"] .tiyara-mega {
 html[data-theme=light] .tiyara-mega{--menu-bg:#fff;--menu-card:#f5f5f7;--menu-text:#16161a;--menu-line:#e1e1e6;background:var(--menu-bg)}
 .tiyara-mega h4{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:1.3px;color:#ed172b;margin:0 0 16px}.tiyara-mega>div+div{border-color:var(--menu-line)}
 .tiyara-mega button{min-height:50px;padding:12px 16px;background:var(--menu-card);border:1px solid var(--menu-line);border-radius:10px;font-size:15px;font-weight:600;color:var(--menu-text);transition:background .2s,color .2s,border-color .2s}.tiyara-mega button:hover,.tiyara-mega button:focus-visible{background:#ed172b;color:#fff;border-color:#ed172b}
+
+/* Mobile menu is an opaque overlay below the sticky header. */
+@media(max-width:1180px){
+.tiyara-header,.tiyara-header.is-scrolled{z-index:3000!important;overflow:visible!important;isolation:isolate}
+.tiyara-header.is-menu-open .tiyara-mobile-panel{display:block!important;position:absolute!important;top:calc(100% + 8px);left:0;right:0;width:100%;height:auto;max-height:calc(100dvh - 100px);overflow-y:auto!important;overscroll-behavior:contain;visibility:visible!important;opacity:1!important;pointer-events:auto!important;z-index:3001;background:#151519;backdrop-filter:none;border:1px solid var(--nav-border);border-radius:15px;box-shadow:0 16px 40px #0005}
+html[data-theme=light] .tiyara-header.is-menu-open .tiyara-mobile-panel{background:#fff}
+.tiyara-header .tiyara-mobile-inner{position:static!important;display:grid!important;visibility:visible!important;opacity:1!important;transform:none!important;width:100%;padding:12px;gap:7px}
+.tiyara-header .tiyara-mobile-inner>a{min-height:44px;pointer-events:auto}
+.tiyara-header .tiyara-menu-toggle{display:inline-flex!important;flex:0 0 36px;width:36px;height:40px;padding:0;background:transparent;border:0;pointer-events:auto}
+}
+@media(max-width:600px){.tiyara-header .tiyara-nav-container{padding:0 8px;gap:5px}.tiyara-header .tiyara-brand{min-width:0;flex:1 1 auto}.tiyara-header .tiyara-brand-text{min-width:0}.tiyara-header .tiyara-brand-text strong{font-size:clamp(9px,2.8vw,12px)}.tiyara-header .tiyara-nav-actions{gap:4px}.tiyara-header .tiyara-language{width:62px;padding:5px 2px}.tiyara-header .tiyara-logo-wrap{width:36px;height:36px}}
+
+/* Final mobile menu theme correction */
+@media (max-width: 1180px) {
+  html[data-theme="light"] .tiyara-header.is-menu-open .tiyara-mobile-panel {
+    background: #fff !important;
+    color: #17171b !important;
+    border-color: #dedee4 !important;
+    color-scheme: light;
+  }
+  html[data-theme="light"] .tiyara-header .tiyara-mobile-inner {
+    background: #fff !important;
+    color: #17171b !important;
+  }
+  html[data-theme="light"] .tiyara-header .tiyara-mobile-inner > a:not(.tiyara-quote-button) {
+    background: #f4f4f6 !important;
+    color: #17171b !important;
+    border: 1px solid #dedee4 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  html[data-theme="light"] .tiyara-header .tiyara-mobile-inner > a.active:not(.tiyara-quote-button),
+  html[data-theme="light"] .tiyara-header .tiyara-mobile-inner > a:not(.tiyara-quote-button):hover {
+    background: #fff0f2 !important;
+    color: #c91025 !important;
+    border-color: #ed172b40 !important;
+  }
+  html[data-theme="light"] .tiyara-header .tiyara-mobile-inner > a svg {
+    color: currentColor !important;
+  }
+  html[data-theme="light"] .tiyara-header .tiyara-mobile-inner > .tiyara-quote-button {
+    color: #fff !important;
+  }
+}

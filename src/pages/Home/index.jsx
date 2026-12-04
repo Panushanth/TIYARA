@@ -79,12 +79,54 @@ function VehicleFinder({ type, setType, query, setQuery, fuel, setFuel, max, set
       <label><span>Price Range</span><select value={max} onChange={e => setMax(Number(e.target.value))}><option value={100000000}>Up to LKR 100M</option><option value={Number.MAX_SAFE_INTEGER}>Any Price</option>{[5, 10, 20, 50].map(n => <option key={n} value={n * 1000000}>Below LKR {n}M</option>)}</select></label>
       <button className="home-search-btn" type="submit"><Search size={19} /> Search Vehicles</button></form></div></section>;
 }
+function FeaturedCarousel({ children, reduce }) {
+  const host = useRef(null), drag = useRef(null), suppress = useRef(false);
+  const track = () => host.current?.querySelector('.cars');
+  const move = direction => {
+    const el = track(); if (!el) return;
+    const card = el.querySelector('.vehicle');
+    const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
+    const step = (card?.getBoundingClientRect().width || el.clientWidth) + gap;
+    el.scrollBy({ left: direction * step, behavior: reduce ? 'instant' : 'smooth' });
+  };
+  const down = e => {
+    suppress.current = false;
+    const el = track();
+    if (!el || e.pointerType !== 'mouse' || e.button !== 0 || !el.contains(e.target) || e.target.closest('button,input,label')) return;
+    suppress.current = false;
+    drag.current = { id:e.pointerId, x:e.clientX, left:el.scrollLeft, active:false };
+  };
+  const movePointer = e => {
+    const d = drag.current, el = track(); if (!d || !el || d.id !== e.pointerId) return;
+    const dx = e.clientX - d.x;
+    if (!d.active && Math.abs(dx) < 6) return;
+    if (!d.active) { d.active = true; el.setPointerCapture(e.pointerId); el.classList.add('is-dragging'); }
+    suppress.current = true; el.scrollLeft = d.left - dx; e.preventDefault();
+  };
+  const end = () => {
+    const el = track(), d = drag.current; drag.current = null;
+    if (!el || !d) return;
+    el.classList.remove('is-dragging');
+    if (el.hasPointerCapture(d.id)) el.releasePointerCapture(d.id);
+    if (d.active) {
+      const cards = [...el.querySelectorAll('.vehicle')];
+      const first = cards[0]?.offsetLeft || 0;
+      const nearest = cards.reduce((best,c) => Math.abs(c.offsetLeft-first-el.scrollLeft)<Math.abs(best-el.scrollLeft)?c.offsetLeft-first:best, 0);
+      el.scrollTo({left:nearest,behavior:reduce?'instant':'smooth'});
+    }
+  };
+  return <div className="featured-collection" ref={host} onPointerDown={down} onPointerMove={movePointer} onPointerUp={end} onPointerCancel={end} onLostPointerCapture={end} onPointerLeave={()=>{if(!drag.current?.active) end();}} onDragStart={e=>e.preventDefault()} onClickCapture={e=>{if(suppress.current){e.preventDefault();e.stopPropagation();suppress.current=false;}}}>
+    {children}
+    <div className="featured-controls"><button type="button" aria-label="Previous vehicle" onClick={()=>move(-1)}><ChevronLeft/></button><span>Drag or swipe to explore</span><button type="button" aria-label="Next vehicle" onClick={()=>move(1)}><ChevronRight/></button></div>
+  </div>;
+}
+
 export default function HomePage({ type, setType, query, setQuery, fuel, setFuel, max, setMax, setSavedOnly, go, cards, types, cars, Finance }) {
   const reduce = useReducedMotion();
   const reveal = (delay = 0) => ({ initial: reduce ? false : { opacity: 0, y: 22 }, animate: { opacity: 1, y: 0 }, transition: { duration: .65, delay: reduce ? 0 : delay } });
-  return <main className="home-page"><section className="hero showroom-hero"><div className="wrap hero-grid">
+  return <main className="home-page"><section className="hero showroom-hero" style={{'--showroom-image': `url("${asset("assets/images/hero-showroom.png")}")`}}><div className="wrap hero-grid">
     <motion.div className="hero-copy" {...reveal()}><span className="eyebrow">Premium automotive experience</span><h1 className="animated-hero-title" aria-label="Find Your Perfect Car"><AnimatedLetters text="Find Your" delay={.1} reduce={reduce} /><em><AnimatedLetters text="Perfect Car" delay={.65} reduce={reduce} /></em></h1><div className="actions"><a className="primary" href="#/vehicles"><Car size={18} /> Browse Vehicles <ArrowRight size={16} /></a><a className="outline" href="#/contact"><Phone size={16} /> Get in Touch</a></div></motion.div>
-    <Car3D /><aside aria-label="Showroom services">{[[ShieldCheck, 'Vehicle enquiries'], [Wallet, 'Finance options'], [KeyRound, 'Trade-in support'], [Wrench, 'After-sales enquiries']].map(([Icon, label], i) => <motion.div key={label} {...reveal(.15 + i * .08)}><Icon />{label}</motion.div>)}</aside></div>
+    <img className="showroom-center-logo" src={asset("assets/images/logo.jpg")} alt="TIYARA Motors" /><Car3D /><aside aria-label="Showroom services">{[[ShieldCheck, 'Vehicle enquiries'], [Wallet, 'Finance options'], [KeyRound, 'Trade-in support'], [Wrench, 'After-sales enquiries']].map(([Icon, label], i) => <motion.div key={label} {...reveal(.15 + i * .08)}><Icon />{label}</motion.div>)}</aside></div>
     <section className="home-counts" aria-label="Showroom overview">{[[Car,cars.length,'Vehicles in demo catalog'],[ShieldCheck,null,'Trusted deals'],[Headphones,null,'Customer enquiries'],[MapPin,2,'Showroom locations']].map(([Icon,n,label])=><div key={label}><Icon/><div>{n===null?<strong>{label==='Trusted deals'?'Quality':'Support'}</strong>:<Count value={n}/>}<small>{label}</small></div></div>)}</section></section>
     <VehicleFinder {...{ type, setType, query, setQuery, fuel, setFuel, max, setMax, setSavedOnly, types, cars, go }} />
     <section className="home-benefits"><div className="wrap">{[[ShieldCheck, 'Quality focused'], [KeyRound, 'Trade-in enquiries'], [Wallet, 'Finance guidance'], [MapPin, 'Sri Lanka']].map(([Icon, label]) => <div key={label}><Icon /><b>{label}</b></div>)}</div></section>
@@ -124,9 +166,9 @@ export default function HomePage({ type, setType, query, setQuery, fuel, setFuel
 
       </div>
 
-      <div className="featured-collection">
+      <FeaturedCarousel reduce={reduce}>
         {cards(cars.slice(0, 3))}
-      </div>
+      </FeaturedCarousel>
 
     </motion.section>
     <section className="wrap section split"><img className="rounded" src={asset("assets/images/showroom.webp")} alt="Illustrative showroom" /><div><span className="eyebrow">The Tiyara experience</span><h2>Your next journey <em>starts here.</em></h2><p>Explore vehicle options, trade-in enquiries and ownership support in one place.</p>

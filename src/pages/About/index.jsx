@@ -28,7 +28,7 @@ import './About.css';
 
 const images = {
   showroom: '/TIYARA/assets/images/about/showroom.webp',
-  hero: '/TIYARA/assets/images/about/hero.webp',
+  hero: '/TIYARA/assets/images/about/hero.png',
   vehicle: '/TIYARA/assets/images/about/vehicle.webp'
 };
 

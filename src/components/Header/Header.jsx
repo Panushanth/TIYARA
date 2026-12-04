@@ -402,7 +402,7 @@ export default function Header({ route = '/', onVehicleFilter }) {
           <button
             type="button"
             className="tiyara-menu-toggle"
-            onClick={() => setMenu(value => !value)}
+            onClick={() => { setMega(false); setMenu(value => !value); }}
             aria-label={
               menu ? 'Close menu' : 'Open menu'
             }
