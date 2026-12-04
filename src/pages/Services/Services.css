@@ -1,112 +1,207 @@
-/* HERO SECTION */
+
+/* =========================================
+   TIYARA MOTORS - SERVICES PAGE
+========================================= */
+
+.ts-page {
+  --ts-red: #ed1535;
+  --ts-surface: #151518;
+  --ts-border: #ffffff18;
+
+  width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+}
+
+.ts-page * {
+  box-sizing: border-box;
+}
+
+[data-theme="light"] .ts-page {
+  --ts-surface: #ffffff;
+  --ts-border: #00000015;
+}
+
+/* =========================================
+   DESKTOP HERO SECTION
+========================================= */
 
 .ts-hero {
-  --service-image: url('/TIYARA/assets/images/service.png');
-
   position: relative;
   isolation: isolate;
+
   width: 100%;
-  height: 100vh;
+  height: auto;
   min-height: 0;
+
   aspect-ratio: 1645 / 928;
 
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
+  align-items: center;
+  justify-content: flex-start;
 
-  padding: 100px 6% 40px;
+  padding: 0 6%;
   margin: 0;
-  box-sizing: border-box;
 
-  background-color: #f7f4f5;
-  background-image:
-    linear-gradient(
-      90deg,
-      rgba(0, 0, 0, 0.92) 0%,
-      rgba(0, 0, 0, 0.72) 22%,
-      rgba(0, 0, 0, 0.30) 42%,
-      transparent 62%
-    ),
-    var(--service-image);
-
-  background-size: 100% 100%, 100% auto;
-  background-position: center, center top;
-  background-repeat: no-repeat;
-
-  color: #ffffff;
+  background: #f7f4f5;
   overflow: hidden;
+}
+
+/* FULL BACKGROUND IMAGE */
+
+.ts-hero-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  width: 100%;
+  height: 100%;
+}
+
+.ts-hero-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center;
+}
+
+/* DESKTOP GRADIENT */
+
+.ts-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, .92) 0%,
+    rgba(0, 0, 0, .72) 22%,
+    rgba(0, 0, 0, .25) 43%,
+    transparent 63%
+  );
+
+  pointer-events: none;
 }
 
 /* HERO CONTENT */
 
-.ts-hero > * {
+.ts-hero-content {
   position: relative;
   z-index: 2;
+
+  width: 52%;
+  max-width: 850px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  color: #ffffff;
 }
 
-.ts-hero span {
+.ts-hero-content > span {
   color: #ff3049;
-  letter-spacing: 0.18em;
-  font-weight: 700;
+
   font-size: clamp(11px, 1.1vw, 17px);
+  font-weight: 700;
+  letter-spacing: .18em;
 }
 
 .ts-hero h1 {
-  max-width: 100%;
-  font-size: clamp(38px, 5.2vw, 90px);
-  line-height: 1.08;
+  font-size: clamp(38px, 5vw, 90px);
   font-weight: 900;
+  line-height: 1.08;
   letter-spacing: -2px;
+
   margin: 24px 0;
+
   color: #ffffff !important;
 }
 
-.ts-hero h1 span,
 .ts-hero h1 em {
-  color: #ed1535 !important;
-  font-size: inherit;
+  color: var(--ts-red) !important;
   font-style: normal;
-  letter-spacing: inherit;
-  font-weight: inherit;
 }
 
 .ts-hero p {
   width: 100%;
-  max-width: min(480px, 38vw);
+  max-width: 520px;
+
   font-size: clamp(14px, 1.1vw, 18px);
   line-height: 1.8;
+
   margin: 0 0 28px;
+
   color: #eeeeee !important;
 }
 
 /* HERO BUTTON */
 
-.ts-hero button,
-.ts-hero .btn {
+.ts-hero .primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
   gap: 12px;
+
   width: fit-content;
   min-height: 52px;
+
   padding: 14px 24px;
-  border-radius: 10px;
+
   border: 0;
-  background: linear-gradient(135deg, #ff1235, #bc001e);
-  color: #ffffff;
+  border-radius: 10px;
+
+  background: linear-gradient(
+    135deg,
+    #ff1235,
+    #bc001e
+  );
+
+  color: #ffffff !important;
   font-weight: 700;
+  text-decoration: none;
+
   cursor: pointer;
-  transition: transform .25s ease, box-shadow .25s ease;
+
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease;
 }
 
-.ts-hero button:hover,
-.ts-hero .btn:hover {
+.ts-hero .primary:hover {
   transform: translateY(-3px);
   box-shadow: 0 10px 30px #ed153540;
 }
 
-/* SERVICES CONTENT */
+/* =========================================
+   DESKTOP HEIGHT CORRECTION
+========================================= */
+
+@media (min-width: 951px) {
+
+  .ts-hero {
+    aspect-ratio: auto;
+
+    height: clamp(440px, 38vw, 680px);
+  }
+
+  .ts-hero-image img {
+    object-fit: contain;
+    object-position: right center;
+  }
+
+  .ts-hero-content {
+    padding: 20px 0;
+  }
+}
+
+/* =========================================
+   SERVICES CONTENT
+========================================= */
 
 .ts-content {
   padding: 80px 0;
@@ -116,6 +211,11 @@
   margin: 15px 0 35px;
   font-size: clamp(28px, 3vw, 48px);
   font-weight: 800;
+}
+
+.ts-content h2 em {
+  color: var(--ts-red);
+  font-style: normal;
 }
 
 /* SERVICES GRID */
@@ -129,22 +229,23 @@
 .ts-grid article {
   display: flex;
   flex-direction: column;
+
   min-width: 0;
   height: 100%;
-  border: 1px solid #aab3c444;
+
+  border: 1px solid var(--ts-border);
   border-radius: 18px;
+
   overflow: hidden;
-  background: #aab3c409;
+  background: var(--ts-surface);
 
   transition:
-    transform .3s ease,
     box-shadow .3s ease,
     border-color .3s ease;
 }
 
 .ts-grid article:hover {
-  transform: translateY(-5px);
-  border-color: #ed1535;
+  border-color: var(--ts-red);
   box-shadow: 0 15px 35px #00000015;
 }
 
@@ -152,23 +253,24 @@
 
 .ts-grid img {
   display: block;
+
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
+
   object-fit: contain;
   object-position: center;
-  background: #f5f5f5;
 }
 
 .ts-grid article > div {
-  padding: 26px;
   display: flex;
   flex-direction: column;
   flex: 1;
+
+  padding: 26px;
 }
 
 .ts-grid article svg {
-  color: #ed1535;
+  color: var(--ts-red);
 }
 
 .ts-grid article small {
@@ -192,39 +294,43 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+
   width: 100%;
+
   background: transparent;
   color: inherit;
+
   border: 0;
-  border-top: 1px solid #aab3c444;
+  border-top: 1px solid var(--ts-border);
+
   padding: 18px 0 0;
   margin-top: auto;
+
   cursor: pointer;
   font-weight: 600;
 }
 
 .ts-grid button:hover {
-  color: #ed1535;
+  color: var(--ts-red);
 }
 
 /* =========================================
    TABLET RESPONSIVE
 ========================================= */
 
-@media (max-width: 950px) {
+@media (min-width: 761px) and (max-width: 950px) {
 
   .ts-hero {
-    padding: 70px 5% 30px;
+    padding: 25px 5%;
   }
 
   .ts-hero h1 {
-    font-size: clamp(30px, 5vw, 55px);
+    font-size: clamp(30px, 5vw, 48px);
     margin: 15px 0;
     letter-spacing: -1px;
   }
 
   .ts-hero p {
-    max-width: 42%;
     font-size: 14px;
     line-height: 1.6;
     margin-bottom: 20px;
@@ -241,80 +347,131 @@
 }
 
 /* =========================================
-   MOBILE RESPONSIVE
+   MOBILE HERO - IMAGE LEFT / CONTENT RIGHT
 ========================================= */
 
 @media (max-width: 760px) {
 
   .ts-hero {
-    aspect-ratio: auto;
-    height: auto;
-    min-height: 0;
-
-    padding: 0 20px 35px;
-
-    background: #101012;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 
     align-items: center;
-    justify-content: flex-start;
-    text-align: center;
+
+    width: 100%;
+    height: auto;
+    min-height: 280px;
+
+    aspect-ratio: auto;
+
+    padding: 0;
+    margin: 0;
+
+    background: #101012;
   }
 
-  /* Display complete image without cropping */
+  /* REMOVE DESKTOP OVERLAY */
 
+  .ts-hero::after,
   .ts-hero::before {
-    content: "";
-    display: block;
-    position: relative;
-
-    width: calc(100% + 40px);
-    aspect-ratio: 1645 / 928;
-    flex-shrink: 0;
-
-    margin: 0 -20px 30px;
-
-    background-image: var(--service-image);
-    background-size: contain;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-color: #f7f4f5;
+    display: none;
   }
 
-  .ts-hero span {
-    font-size: 10px;
-    letter-spacing: 2px;
+  /* IMAGE LEFT SIDE */
+
+  .ts-hero-image {
+    position: relative;
+    inset: auto;
+
+    width: 100%;
+    height: 100%;
+
+    min-height: 280px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f7f4f5;
+    overflow: hidden;
+  }
+
+  .ts-hero-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+  }
+
+  /* CONTENT RIGHT SIDE */
+
+  .ts-hero-content {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+
+    padding: 24px 14px;
+
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .ts-hero-content > span {
+    font-size: 9px;
+    letter-spacing: 1.2px;
+    line-height: 1.7;
   }
 
   .ts-hero h1 {
     width: 100%;
-    font-size: clamp(32px, 8vw, 44px);
+
+    font-size: clamp(23px, 5.5vw, 40px);
     line-height: 1.12;
-    letter-spacing: -1px;
-    margin: 15px 0;
+    letter-spacing: -.7px;
+
+    margin: 12px 0;
   }
 
   .ts-hero p {
+    width: 100%;
     max-width: 100%;
-    font-size: 14px;
-    line-height: 1.7;
+
+    font-size: clamp(11px, 2.8vw, 14px);
+    line-height: 1.6;
+
     color: #cccccc !important;
-    margin-bottom: 22px;
+
+    margin: 0 0 18px;
   }
 
-  .ts-hero button,
-  .ts-hero .btn {
-    min-height: 48px;
-    max-width: 100%;
-    padding: 12px 22px;
-    font-size: 14px;
+  .ts-hero .primary {
+    width: 100%;
+    min-height: 42px;
+
+    padding: 10px 8px;
+    gap: 6px;
+
+    font-size: clamp(10px, 2.7vw, 13px);
+
+    border-radius: 7px;
+    white-space: normal;
   }
+
+  .ts-hero .primary svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+  }
+
+  /* MOBILE SERVICE CARDS */
 
   .ts-content {
     padding: 40px 0;
   }
 
   .ts-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 18px;
   }
 
@@ -340,13 +497,20 @@
 
 @media (max-width: 360px) {
 
-  .ts-hero h1 {
-    font-size: 30px;
+  .ts-hero {
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
   }
 
-  .ts-hero span {
-    font-size: 9px;
-    letter-spacing: 1.5px;
+  .ts-hero-content {
+    padding: 20px 10px;
+  }
+
+  .ts-hero h1 {
+    font-size: 23px;
+  }
+
+  .ts-hero-content > span {
+    font-size: 8px;
   }
 }
 
@@ -355,8 +519,235 @@
 @media (prefers-reduced-motion: reduce) {
 
   .ts-grid article,
-  .ts-hero button,
-  .ts-hero .btn {
+  .ts-hero .primary {
     transition: none;
+  }
+
+  .ts-hero .primary:hover {
+    transform: none;
+  }
+}
+
+/* =========================================
+   SERVICES HERO - FINAL RESPONSIVE FIX
+========================================= */
+
+.ts-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+
+  width: 100%;
+  height: clamp(440px, 40vw, 720px);
+  min-height: 0;
+  aspect-ratio: auto;
+
+  padding: 40px 6%;
+  margin: 0;
+
+  background: #f7f4f5;
+  overflow: hidden;
+}
+
+/* FULL HERO BACKGROUND IMAGE */
+
+.ts-hero-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+
+  background: transparent;
+}
+
+.ts-hero-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: right center;
+}
+
+/* DARK GRADIENT */
+
+.ts-hero::before {
+  display: none;
+}
+
+.ts-hero::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, .94) 0%,
+    rgba(0, 0, 0, .78) 20%,
+    rgba(0, 0, 0, .38) 40%,
+    transparent 65%
+  );
+
+  pointer-events: none;
+}
+
+/* LEFT SIDE CONTENT */
+
+.ts-hero-content {
+  position: relative;
+  z-index: 2;
+
+  width: 52%;
+  max-width: 850px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  padding: 0;
+  text-align: left;
+}
+
+.ts-hero h1 {
+  font-size: clamp(38px, 5vw, 85px);
+  line-height: 1.08;
+  margin: 20px 0;
+  font-weight: 900;
+}
+
+.ts-hero p {
+  max-width: 480px;
+  line-height: 1.7;
+}
+
+.ts-hero .primary {
+  width: fit-content;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 760px) {
+
+  .ts-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    width: 100%;
+    height: clamp(250px, 72vw, 420px);
+    min-height: 0;
+
+    padding: 24px 5%;
+
+    background: #f7f4f5;
+    text-align: left;
+  }
+
+  /* IMAGE BEHIND CONTENT */
+
+  .ts-hero-image {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .ts-hero-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: right center;
+  }
+
+  /* GRADIENT OVER BACKGROUND */
+
+  .ts-hero::after {
+    display: block;
+
+    background: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, .96) 0%,
+      rgba(0, 0, 0, .85) 25%,
+      rgba(0, 0, 0, .45) 43%,
+      transparent 65%
+    );
+  }
+
+  /* CONTENT LEFT SIDE */
+
+  .ts-hero-content {
+    position: relative;
+    z-index: 2;
+
+    width: 49%;
+    max-width: none;
+
+    padding: 0;
+
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .ts-hero-content > span {
+    font-size: clamp(7px, 1.8vw, 11px);
+    letter-spacing: 1px;
+    line-height: 1.6;
+  }
+
+  .ts-hero h1 {
+    font-size: clamp(23px, 6vw, 40px);
+    line-height: 1.08;
+    letter-spacing: -.7px;
+
+    margin: 12px 0;
+  }
+
+  .ts-hero h1 em {
+    display: block;
+    color: #ed1535 !important;
+  }
+
+  .ts-hero p {
+    width: 100%;
+    max-width: 100%;
+
+    font-size: clamp(10px, 2.5vw, 14px);
+    line-height: 1.6;
+
+    margin: 0 0 16px;
+
+    color: #eeeeee !important;
+  }
+
+  .ts-hero .primary {
+    width: fit-content;
+    max-width: 100%;
+    min-height: 38px;
+
+    padding: 10px 12px;
+    gap: 7px;
+
+    font-size: clamp(9px, 2.4vw, 13px);
+    border-radius: 7px;
+  }
+
+  .ts-hero .primary svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
   }
 }

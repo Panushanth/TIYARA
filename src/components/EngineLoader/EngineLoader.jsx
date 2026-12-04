@@ -28,7 +28,43 @@ export default function EngineLoader({ onComplete }) {
   const locked = useRef(false);
   const done = useRef(false);
 
+  /* LOCK WEBSITE SCROLL */
+
+  useEffect(() => {
+
+    const html = document.documentElement;
+    const body = document.body;
+
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+
+    const previousTop = body.style.top;
+    const previousLeft = body.style.left;
+
+    html.classList.add('ti-loader-active');
+    body.classList.add('ti-loader-active');
+
+    body.style.top = `-${scrollY}px`;
+    body.style.left = `-${scrollX}px`;
+
+    return () => {
+
+      html.classList.remove('ti-loader-active');
+      body.classList.remove('ti-loader-active');
+
+      body.style.top = previousTop;
+      body.style.left = previousLeft;
+
+      window.scrollTo(scrollX, scrollY);
+
+    };
+
+  }, []);
+
+  /* FINISH INTRO */
+
   function finish() {
+
     if (done.current) return;
 
     done.current = true;
@@ -41,13 +77,20 @@ export default function EngineLoader({ onComplete }) {
 
     setPhase('exit');
 
-    exit.current = setTimeout(onComplete, 600);
+    exit.current = setTimeout(() => {
+      onComplete?.();
+    }, 600);
+
   }
 
+  /* START ENGINE */
+
   function start() {
+
     if (locked.current || done.current) return;
 
     locked.current = true;
+
     setPhase('running');
 
     video.current?.play().catch(() => {});
@@ -58,17 +101,31 @@ export default function EngineLoader({ onComplete }) {
     }, 1750);
 
     timer.current = setTimeout(finish, 5300);
+
   }
 
+  /* CLEANUP */
+
   useEffect(() => {
+
+    const audioElement = audio.current;
+    const videoElement = video.current;
+
     return () => {
+
       [timer, exit, light].forEach(ref => {
         clearTimeout(ref.current);
       });
+
+      audioElement?.pause();
+      videoElement?.pause();
+
     };
+
   }, []);
 
   return (
+
     <section
       className={`ti-ignition ti-${phase}`}
       aria-label="Showroom introduction"
@@ -90,9 +147,11 @@ export default function EngineLoader({ onComplete }) {
           href="#/"
           onClick={finish}
         >
+
           TIYARA <em>MOTORS</em>
 
           <small>THE ART OF DRIVING</small>
+
         </a>
 
         <button
@@ -100,8 +159,11 @@ export default function EngineLoader({ onComplete }) {
           className="ti-skip"
           onClick={finish}
         >
+
           Skip intro
+
           <ArrowRight size={18} />
+
         </button>
 
       </div>
@@ -110,7 +172,7 @@ export default function EngineLoader({ onComplete }) {
 
       <div className="ti-layout">
 
-        {/* DEFENDER IMAGE & VIDEO */}
+        {/* DEFENDER IMAGE AND VIDEO */}
 
         <div className="ti-car">
 
@@ -118,6 +180,7 @@ export default function EngineLoader({ onComplete }) {
             src={`${assets}images/loader/defender-${fallback ? 'on' : 'off'}.webp`}
             alt="Red Land Rover Defender"
             fetchPriority="high"
+            draggable={false}
           />
 
           <video
@@ -136,8 +199,11 @@ export default function EngineLoader({ onComplete }) {
           />
 
           <div className="ti-car-label">
+
             <span>01 / SHOWROOM EXPERIENCE</span>
+
             <strong>DEFENDER</strong>
+
           </div>
 
         </div>
@@ -147,6 +213,7 @@ export default function EngineLoader({ onComplete }) {
         <div className="ti-control">
 
           <div className="ti-kicker">
+
             <span />
 
             {phase === 'idle'
@@ -154,11 +221,15 @@ export default function EngineLoader({ onComplete }) {
               : 'IGNITION ACTIVE'}
 
             <span />
+
           </div>
 
           <h1>
+
             Your Journey
+
             <em>Starts Here.</em>
+
           </h1>
 
           <p>
@@ -207,7 +278,7 @@ export default function EngineLoader({ onComplete }) {
 
       </div>
 
-      {/* BOTTOM */}
+      {/* BOTTOM SECTION */}
 
       <div className="ti-bottom">
 
@@ -224,13 +295,17 @@ export default function EngineLoader({ onComplete }) {
           }
           onClick={() => setMuted(v => !v)}
         >
+
           {muted
             ? <VolumeX size={19} />
             : <Volume2 size={19} />}
+
         </button>
 
       </div>
 
     </section>
+
   );
+
 }

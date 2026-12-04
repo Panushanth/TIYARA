@@ -45,7 +45,7 @@
       #08090bba 40%,
       #08090b15 100%
     ),
-    url('/TIYARA/assets/images/news/news-hero.webp')
+    url('/TIYARA/assets/images/news/news-hero.png')
     center / cover no-repeat;
 
   animation: newsHeroZoom 18s ease-in-out infinite alternate;

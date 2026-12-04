@@ -1086,3 +1086,57 @@ html[data-theme="light"] .tiyara-about .ta-final-content p {
 @media(prefers-reduced-motion:reduce){.ta-owner-halo{animation:none}}
 
 @media(max-width:760px){.ta-journey-step:last-child{grid-column:1/-1}}
+/* ==========================================
+   LEADERSHIP — REVERSE LAYOUT
+========================================== */
+
+.ta-owner-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "content portrait";
+  align-items: center;
+  gap: clamp(30px, 7vw, 100px);
+}
+
+/* LEFT SIDE — CONTENT */
+
+.ta-owner-copy {
+  grid-area: content;
+  min-width: 0;
+  text-align: left;
+}
+
+/* RIGHT SIDE — OWNER IMAGE */
+
+.ta-owner-portrait {
+  grid-area: portrait;
+  min-width: 0;
+  width: 100%;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 760px) {
+
+  .ta-owner-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "content"
+      "portrait";
+    gap: 35px;
+  }
+
+  .ta-owner-copy {
+    width: 100%;
+  }
+
+  .ta-owner-portrait {
+    min-height: 390px;
+  }
+
+  .ta-owner-portrait img {
+    height: 390px;
+    object-fit: contain;
+    object-position: center bottom;
+  }
+}

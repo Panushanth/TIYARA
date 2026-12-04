@@ -878,3 +878,422 @@
     max-height: 240px;
   }
 }
+
+/* =========================================
+   TIYARA ENGINE LOADER
+   FIXED SCREEN & SCROLLBAR REMOVAL
+========================================= */
+
+html.ti-loader-active,
+body.ti-loader-active {
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+
+  scrollbar-width: none !important;
+  -ms-overflow-style: none;
+}
+
+body.ti-loader-active {
+  position: fixed !important;
+  right: 0;
+  bottom: 0;
+}
+
+/* REMOVE SCROLLBARS */
+
+html.ti-loader-active::-webkit-scrollbar,
+body.ti-loader-active::-webkit-scrollbar,
+.ti-ignition::-webkit-scrollbar,
+.ti-ignition *::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* FIXED FULL SCREEN */
+
+.ti-ignition {
+  position: fixed !important;
+  inset: 0 !important;
+
+  width: 100% !important;
+
+  height: 100vh !important;
+  height: 100dvh !important;
+
+  min-height: 0 !important;
+  max-height: 100dvh !important;
+
+  padding: 0 !important;
+  margin: 0 !important;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden !important;
+  overscroll-behavior: none;
+
+  scrollbar-width: none;
+
+  box-sizing: border-box;
+
+  z-index: 999999;
+}
+
+/* TOP AND BOTTOM FIXED INSIDE LOADER */
+
+.ti-top,
+.ti-bottom {
+  flex-shrink: 0;
+}
+
+.ti-top {
+  padding: clamp(12px, 3vh, 30px) 5%;
+}
+
+.ti-bottom {
+  padding: clamp(8px, 2vh, 20px) 5%;
+  margin-top: auto;
+}
+
+/* MAIN CONTENT */
+
+.ti-layout {
+  flex: 1 1 0;
+
+  min-height: 0;
+  min-width: 0;
+
+  margin: 0;
+  overflow: hidden;
+
+  align-items: center;
+}
+
+/* DESKTOP CAR IMAGE */
+
+.ti-car {
+  min-height: 0;
+  max-height: 100%;
+}
+
+.ti-car img,
+.ti-car video {
+  object-fit: contain;
+  object-position: center;
+}
+
+/* ENGINE CONTROL */
+
+.ti-control {
+  min-height: 0;
+  min-width: 0;
+}
+
+.ti-control h1 {
+  font-size: clamp(30px, min(4.5vw, 8dvh), 72px);
+}
+
+.ti-start {
+  width: clamp(100px, min(15vw, 24dvh), 220px);
+  flex-shrink: 0;
+}
+
+/* =========================================
+   MOBILE FULL SCREEN
+========================================= */
+
+@media (max-width: 760px) {
+
+  .ti-ignition {
+    height: 100vh !important;
+    height: 100dvh !important;
+
+    justify-content: space-between;
+
+    overflow: hidden !important;
+  }
+
+  .ti-top {
+    padding:
+      max(12px, env(safe-area-inset-top))
+      5%
+      8px;
+
+    flex-shrink: 0;
+  }
+
+  /* MOBILE MAIN LAYOUT */
+
+  .ti-layout {
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    flex: 1 1 0;
+
+    width: 100%;
+    min-height: 0;
+
+    padding: 0;
+    margin: 0;
+
+    gap: 0 !important;
+    overflow: hidden;
+  }
+
+  /* FULL DEFENDER IMAGE */
+
+  .ti-car {
+    position: relative;
+
+    width: 100% !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: 38dvh !important;
+
+    aspect-ratio: 16 / 10 !important;
+
+    flex: 1 1 auto;
+
+    margin: 0 auto;
+    padding: 0;
+
+    overflow: hidden;
+    border-radius: 0;
+
+    background: #050505;
+  }
+
+  .ti-car img,
+  .ti-car video {
+    width: 100% !important;
+    height: 100% !important;
+
+    object-fit: contain !important;
+    object-position: center !important;
+
+    transform: none !important;
+  }
+
+  /* ENGINE CONTROL */
+
+  .ti-control {
+    width: 100%;
+    flex-shrink: 0;
+
+    padding: 5px 5% 12px;
+  }
+
+  .ti-kicker {
+    font-size: clamp(8px, 2.4vw, 10px);
+    letter-spacing: 2px;
+    gap: 8px;
+  }
+
+  .ti-control h1 {
+    font-size: clamp(25px, min(9vw, 5.5dvh), 46px);
+
+    line-height: 1.04;
+    letter-spacing: -1px;
+
+    margin: 10px 0 5px;
+  }
+
+  .ti-control h1 em {
+    margin-top: 3px;
+  }
+
+  .ti-control p {
+    display: none;
+  }
+
+  /* ENGINE BUTTON */
+
+  .ti-engine-wrap {
+    padding: 12px;
+    margin: 8px 0 10px;
+  }
+
+  .ti-start {
+    width: clamp(90px, min(36vw, 20dvh), 175px);
+
+    aspect-ratio: 1 / 1;
+
+    padding: 10px;
+    gap: 6px;
+  }
+
+  .ti-start svg {
+    width: clamp(22px, 4.5dvh, 33px);
+    height: clamp(22px, 4.5dvh, 33px);
+  }
+
+  .ti-start small {
+    font-size: 10px;
+    letter-spacing: 3px;
+  }
+
+  .ti-start strong {
+    font-size: clamp(17px, 3dvh, 24px);
+    letter-spacing: 3px;
+  }
+
+  /* BOTTOM HINT */
+
+  .ti-hint {
+    font-size: 8px;
+    letter-spacing: 1.2px;
+
+    margin-top: 5px;
+    gap: 7px;
+  }
+
+  .ti-hint span {
+    width: 20px;
+  }
+
+  .ti-progress {
+    width: 55%;
+    margin-top: 10px;
+  }
+
+  /* FOOTER */
+
+  .ti-bottom {
+    flex-shrink: 0;
+
+    padding:
+      8px
+      5%
+      max(10px, env(safe-area-inset-bottom));
+
+    margin-top: auto;
+
+    font-size: 7px;
+    letter-spacing: .8px;
+  }
+
+  .ti-bottom button {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* =========================================
+   SHORT MOBILE SCREENS
+========================================= */
+
+@media (max-width: 760px) and (max-height: 650px) {
+
+  .ti-car {
+    max-height: 30dvh !important;
+  }
+
+  .ti-control h1 {
+    font-size: 27px;
+    margin: 7px 0 3px;
+  }
+
+  .ti-engine-wrap {
+    padding: 10px;
+    margin: 5px 0;
+  }
+
+  .ti-start {
+    width: 105px;
+    gap: 4px;
+  }
+
+  .ti-start svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .ti-start small {
+    font-size: 8px;
+  }
+
+  .ti-start strong {
+    font-size: 18px;
+  }
+
+  .ti-progress {
+    margin-top: 7px;
+  }
+}
+
+/* =========================================
+   SHORT DESKTOP & LANDSCAPE SCREENS
+========================================= */
+
+@media (min-width: 761px) and (max-height: 650px),
+       (orientation: landscape) and (max-height: 500px) {
+
+  .ti-layout {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 20px;
+    padding: 5px 4%;
+  }
+
+  .ti-car {
+    max-height: 65dvh !important;
+  }
+
+  .ti-control h1 {
+    font-size: clamp(24px, 6dvh, 40px);
+    margin: 6px 0;
+  }
+
+  .ti-control p {
+    display: none;
+  }
+
+  .ti-engine-wrap {
+    padding: 10px;
+    margin: 5px 0;
+  }
+
+  .ti-start {
+    width: clamp(85px, 22dvh, 135px);
+    gap: 4px;
+    padding: 8px;
+  }
+
+  .ti-start svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .ti-start small {
+    font-size: 9px;
+  }
+
+  .ti-start strong {
+    font-size: 18px;
+  }
+
+  .ti-hint,
+  .ti-progress {
+    margin-top: 6px;
+  }
+
+  .ti-top,
+  .ti-bottom {
+    padding: 8px 4%;
+  }
+}
+
+/* EXIT ANIMATION */
+
+.ti-ignition.ti-exit {
+  opacity: 0;
+  pointer-events: none;
+}
